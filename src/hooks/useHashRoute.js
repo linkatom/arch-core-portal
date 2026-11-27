@@ -16,8 +16,42 @@ function resolveLegacyProjectRoute(projectSlug) {
   return { view: 'home', slug: null, itemId: null, hash: '#/' };
 }
 
+function parsePathToRoute(pathname, search = '') {
+  const cleaned = String(pathname || '').replace(/\/+$/, '') || '/';
+  const segments = cleaned.split('/').filter(Boolean);
+  const params = new URLSearchParams(search);
+  const itemId = params.get('item') || null;
+
+  if (segments[0] === 'domains' && segments[1]) {
+    return {
+      view: 'domain',
+      slug: segments[1],
+      itemId,
+      hash: `#/domains/${segments[1]}${itemId ? `?item=${itemId}` : ''}`,
+    };
+  }
+  if (segments[0] === 'architecture') {
+    return { view: 'architecture', slug: null, itemId: null, hash: '#/architecture' };
+  }
+  if (segments[0] === 'resume') {
+    return { view: 'resume', slug: null, itemId: null, hash: '#/resume' };
+  }
+  if (segments[0] === 'notes') {
+    return {
+      view: 'notes',
+      slug: segments[1] || null,
+      itemId: null,
+      hash: segments[1] ? `#/notes/${segments[1]}` : '#/notes',
+    };
+  }
+  return { view: 'home', slug: null, itemId: null, hash: '#/' };
+}
+
 function parseHash(rawHash) {
   const cleaned = String(rawHash || '').replace(/^#/, '');
+  if (!cleaned) {
+    return parsePathToRoute(window.location.pathname, window.location.search);
+  }
   const [rawPath, rawQuery = ''] = cleaned.split('?');
   const normalized = rawPath.startsWith('/') ? rawPath : `/${rawPath}`;
   const segments = normalized.split('/').filter(Boolean);
@@ -40,6 +74,14 @@ function parseHash(rawHash) {
   }
   if (segments[0] === 'resume') {
     return { view: 'resume', slug: null, itemId: null, hash: '#/resume' };
+  }
+  if (segments[0] === 'notes') {
+    return {
+      view: 'notes',
+      slug: segments[1] || null,
+      itemId: null,
+      hash: segments[1] ? `#/notes/${segments[1]}` : '#/notes',
+    };
   }
   return { view: 'home', slug: null, itemId: null, hash: '#/' };
 }
@@ -68,6 +110,14 @@ export function useHashRoute() {
 
   const navigate = useCallback((targetHash) => {
     const next = targetHash.startsWith('#') ? targetHash : `#${targetHash}`;
+    // When user navigated to a prerendered path like /domains/simulation/ directly,
+    // reset pathname cleanly when clicking inside the SPA so URL and hash stay tidy.
+    if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
+      window.history.replaceState(null, '', `/${next}`);
+      setRoute(parseHash(next));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (window.location.hash === next) {
       setRoute(parseHash(next));
       return;

@@ -50,6 +50,7 @@ export default function Masthead({
     { id: 'home', hash: '#/', label: t(UI.nav.home) },
     { id: 'architecture', hash: '#/architecture', label: t(UI.nav.architecture) },
     { id: 'resume', hash: '#/resume', label: t(UI.nav.resume) },
+    { id: 'notes', hash: '#/notes', label: t(UI.nav.notes) },
   ];
 
   const audioTitle = lang === 'zh'

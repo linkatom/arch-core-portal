@@ -2,11 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { useHashRoute } from './hooks/useHashRoute.js';
 import { useI18n } from './hooks/useI18n.js';
 import { useBgm } from './hooks/useBgm.js';
+import { CORE, DOMAINS, OWNER, UI } from './data/cosmos.js';
+import { NOTES } from './data/notes.js';
 import Masthead from './components/Masthead.jsx';
 import HomeView from './components/HomeView.jsx';
 import DomainPage from './components/DomainPage.jsx';
 import ArchitecturePage from './components/ArchitecturePage.jsx';
 import ResumePage from './components/ResumePage.jsx';
+import NotesPage from './components/NotesPage.jsx';
 import CommandModal from './components/CommandModal.jsx';
 import ContactModal from './components/ContactModal.jsx';
 import Colophon from './components/Colophon.jsx';
@@ -17,6 +20,42 @@ export default function App() {
   const { audioEnabled, audioLoading, trackTitle, toggleAudio } = useBgm(route.view !== 'home');
   const [cmdOpen, setCmdOpen] = useState(false);
   const [contactOpen, setContactOpen] = useState(false);
+
+  // Sync dynamic document title per route & language
+  useEffect(() => {
+    const ownerLabel = OWNER.name ? t(OWNER.name) : CORE.codename;
+    if (route.view === 'domain') {
+      const domain = DOMAINS.find((d) => d.slug === route.slug);
+      const moon = domain?.moons?.find((m) => m.id === route.itemId);
+      if (moon) {
+        document.title = `${t(moon.name)} — ${t(domain.name)} · ${ownerLabel}`;
+        return;
+      }
+      if (domain) {
+        document.title = `${t(domain.name)} · ${ownerLabel}`;
+        return;
+      }
+    }
+    if (route.view === 'architecture') {
+      document.title = `${t(UI.nav.architecture)}（${t(UI.arch.title)}）· ${ownerLabel}`;
+      return;
+    }
+    if (route.view === 'resume') {
+      document.title = `${t(UI.nav.resume)} · ${ownerLabel}`;
+      return;
+    }
+    if (route.view === 'notes') {
+      const note = route.slug ? NOTES.find((n) => n.slug === route.slug) : null;
+      document.title = note
+        ? `${t(note.title)} · ${ownerLabel}`
+        : `${t(UI.nav.notes)} · ${ownerLabel}`;
+      return;
+    }
+    document.title =
+      lang === 'en'
+        ? `${ownerLabel} — ${t(CORE.index)}`
+        : `${ownerLabel} — ${t(CORE.index)}`;
+  }, [lang, route, t]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -80,10 +119,14 @@ export default function App() {
         )}
         {route.view === 'resume' && (
           <ResumePage
+            lang={lang}
             t={t}
             navigate={navigate}
             onOpenContact={() => setContactOpen(true)}
           />
+        )}
+        {route.view === 'notes' && (
+          <NotesPage slug={route.slug} lang={lang} t={t} navigate={navigate} />
         )}
       </main>
 

@@ -6,7 +6,9 @@
  * to switch automatically from the built-in synth pad to your custom loop.
  */
 
-const MANIFEST_URL = './portal-assets/audio/manifest.json';
+import { assetUrl } from '../utils/assetUrl.js';
+
+const MANIFEST_URL = assetUrl('portal-assets/audio/manifest.json');
 
 // Ascending synthwave progression (Cmaj9 -> D6/9 -> Eadd9 -> Gadd9 / Dadd9)
 const SYNTH_CHORDS = [
@@ -126,7 +128,7 @@ class BgmEngine {
 
       const trackPath = manifest.track.startsWith('.') || manifest.track.startsWith('/')
         ? manifest.track
-        : `./portal-assets/audio/${manifest.track}`;
+        : assetUrl(`portal-assets/audio/${manifest.track}`);
 
       const audioRes = await fetch(trackPath);
       if (!audioRes.ok) return null;

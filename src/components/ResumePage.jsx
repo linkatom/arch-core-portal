@@ -1,33 +1,55 @@
 import React from 'react';
-import { DOMAINS, RESUME, SITE_CONFIG, STATUS, UI } from '../data/cosmos.js';
+import { CORE, DOMAINS, OWNER, RESUME, STATUS, UI } from '../data/cosmos.js';
+import { buildActiveChannels } from './ContactModal.jsx';
 import StatusMark from './StatusMark.jsx';
 import RichText from './RichText.jsx';
 
-export default function ResumePage({ t, navigate, onOpenContact }) {
+export default function ResumePage({ lang, t, navigate, onOpenContact }) {
+  const displayName = OWNER.name ? t(OWNER.name) : RESUME.codename;
+  const channels = buildActiveChannels(lang);
+
   return (
     <article className="editorial-page page-enter">
-      <div className="subpage-rail">
+      <div className="subpage-rail no-print">
         <button type="button" className="rail-back mono-label" onClick={() => navigate('#/')}>
           ← {t(UI.domain.back)}
         </button>
 
-        <button
-          type="button"
-          className="rail-back mono-label"
-          onClick={() => navigate('#/architecture')}
-        >
-          {t(UI.resume.switchArch)}
-        </button>
+        <div className="rail-actions">
+          <button
+            type="button"
+            className="rail-back mono-label"
+            onClick={() => window.print()}
+          >
+            {t(UI.resume.printBtn)}
+          </button>
+          <span className="sep" aria-hidden="true">·</span>
+          <button
+            type="button"
+            className="rail-back mono-label"
+            onClick={() => navigate('#/architecture')}
+          >
+            {t(UI.resume.switchArch)}
+          </button>
+        </div>
       </div>
 
       {/* Header */}
       <header className="resume-header stagger-1">
         <p className="mono-label eyebrow">
-          {t(UI.resume.eyebrow)} · {t(RESUME.location)}
+          {t(UI.resume.eyebrow)} · {CORE.codename} · {t(RESUME.location)}
         </p>
-        <h1 className="display-title">{RESUME.codename}</h1>
-        <p className="monograph-lead">{t(RESUME.headline)}</p>
+        <h1 className="display-title">{displayName}</h1>
+        <p className="monograph-lead">{t(OWNER.role || RESUME.headline)}</p>
         <p className="body-prose">{t(RESUME.bio)}</p>
+        {OWNER.now && (
+          <div className="identity-strip">
+            <span className="identity-now">
+              <span className="identity-dot" aria-hidden="true" />
+              <span>{t(OWNER.now)}</span>
+            </span>
+          </div>
+        )}
       </header>
 
       {/* 01 Capabilities */}
@@ -114,25 +136,32 @@ export default function ResumePage({ t, navigate, onOpenContact }) {
         <h2 className="section-label mono-label">{t(UI.resume.contactTitle)}</h2>
         <div className="coords-strip">
           <div className="coords-links">
-            <a
-              href={SITE_CONFIG.cloudOrigin}
-              target="_blank"
-              rel="noreferrer"
-              className="outline-action"
-            >
-              <span>CloudBase Portal</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+            {channels.map((ch) =>
+              ch.href ? (
+                <a
+                  key={ch.label}
+                  href={ch.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="outline-action"
+                >
+                  <span>{ch.label}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ) : null,
+            )}
             <button
               type="button"
-              className="outline-action"
+              className="outline-action no-print"
               onClick={onOpenContact}
             >
               <span>{t(UI.nav.contact)}</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p className="muted-copy">{t(SITE_CONFIG.contact.wechatNote)}</p>
+          <p className="muted-copy">
+            {t(OWNER.availability)} · {t(UI.resume.contactPublicHint)}
+          </p>
         </div>
       </section>
     </article>

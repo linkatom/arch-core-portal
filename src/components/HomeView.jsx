@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ARCHIVE_BELT, CORE, DOMAINS, STATUS, UI } from '../data/cosmos.js';
+import { ARCHIVE_BELT, CORE, DOMAINS, OWNER, STATUS, UI } from '../data/cosmos.js';
 import EphemerisPlate from './EphemerisPlate.jsx';
 import StatusMark from './StatusMark.jsx';
 
@@ -31,6 +31,10 @@ export default function HomeView({ lang, t, navigate }) {
       if (tag === 'INPUT' || tag === 'TEXTAREA' || document.querySelector('.cmd-overlay')) return;
       if (e.key === '0') {
         navigate('#/architecture');
+        return;
+      }
+      if (e.key.toLowerCase() === 'n') {
+        navigate('#/notes');
         return;
       }
       const n = Number(e.key);
@@ -65,7 +69,7 @@ export default function HomeView({ lang, t, navigate }) {
         <div className="home-editorial">
           <div className="editorial-head stagger-1">
             <p className="mono-label eyebrow">
-              {CORE.codename} / {t(CORE.index)}
+              {OWNER.name ? `${t(OWNER.name)} / ${CORE.codename}` : `${CORE.codename} / ${t(CORE.index)}`}
             </p>
             <h1 className="display-title">
               {claimLines.map((line) => (
@@ -75,6 +79,13 @@ export default function HomeView({ lang, t, navigate }) {
               ))}
             </h1>
             <p className="editorial-lead">{t(CORE.lead)}</p>
+            <div className="identity-strip">
+              <span className="identity-role">{t(OWNER.role)}</span>
+              <span className="identity-now">
+                <span className="identity-dot" aria-hidden="true" />
+                <span>{t(OWNER.now)}</span>
+              </span>
+            </div>
           </div>
 
           <div className="index-section stagger-2">
@@ -145,6 +156,15 @@ export default function HomeView({ lang, t, navigate }) {
               onClick={() => navigate('#/resume')}
             >
               <span>{t(UI.nav.resume)}</span>
+              <span className="row-arrow" aria-hidden="true">→</span>
+            </button>
+            <span className="core-strip-sep" aria-hidden="true">/</span>
+            <button
+              type="button"
+              className="core-strip-link"
+              onClick={() => navigate('#/notes')}
+            >
+              <span>{t(UI.nav.notes)}</span>
               <span className="row-arrow" aria-hidden="true">→</span>
             </button>
           </div>

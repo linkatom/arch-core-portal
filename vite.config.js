@@ -1,10 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Use relative base and dedicated assetsDir ("portal-assets") so CloudBase root `/`
-// deploys cleanly alongside isolated subpaths (/earth-hypervolume/, /office/) without asset collisions.
+// Use root `/` base and dedicated assetsDir ("portal-assets") so prerendered routes
+// (/domains/.../, /notes/.../) and CloudBase root `/` work cleanly alongside isolated subpaths
+// (/earth-hypervolume/, /office/, /joint-observation/) without asset collisions.
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react()],
   server: {
     host: '127.0.0.1',

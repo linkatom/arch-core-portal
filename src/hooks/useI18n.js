@@ -19,10 +19,6 @@ export function useI18n() {
       // Ignore storage failures under strict privacy modes
     }
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
-    document.title =
-      lang === 'en'
-        ? 'ARCH·CORE — Orbital Atlas'
-        : 'ARCH·CORE — 星图';
   }, [lang]);
 
   const toggleLang = useCallback(() => {

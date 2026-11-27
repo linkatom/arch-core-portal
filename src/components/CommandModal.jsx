@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CORE, DOMAINS, STATUS, UI } from '../data/cosmos.js';
+import { NOTES } from '../data/notes.js';
 
 export default function CommandModal({
   open,
@@ -28,6 +29,14 @@ export default function CommandModal({
       })),
     );
 
+    const noteEntries = NOTES.map((n) => ({
+      id: `note-${n.slug}`,
+      no: n.no,
+      label: t(n.title),
+      meta: n.date,
+      run: () => navigate(`#/notes/${n.slug}`),
+    }));
+
     const base = [
       { id: 'home', no: '00', label: t(UI.nav.home), meta: '#/', run: () => navigate('#/') },
       {
@@ -44,6 +53,13 @@ export default function CommandModal({
         meta: '#/resume',
         run: () => navigate('#/resume'),
       },
+      {
+        id: 'notes',
+        no: '00',
+        label: t(UI.nav.notes),
+        meta: '#/notes',
+        run: () => navigate('#/notes'),
+      },
       ...DOMAINS.map((d) => ({
         id: d.slug,
         no: d.no,
@@ -53,6 +69,7 @@ export default function CommandModal({
         run: () => navigate(`#/domains/${d.slug}`),
       })),
       ...moonEntries,
+      ...noteEntries,
       {
         id: 'audio',
         no: 'M',

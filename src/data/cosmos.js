@@ -9,19 +9,38 @@
  */
 
 export const SITE_CONFIG = {
+  // Origin hosting the cloud demos (/joint-observation/, /earth-hypervolume/, /office/).
   cloudOrigin: 'https://earth-observation-demo-dc30d4676-1302277736.tcloudbaseapp.com',
-  githubProfile: null, // Fill with 'https://github.com/<username>' when ready
+  // Canonical public origin of this portal. Switch to your custom domain once bound;
+  // share cards, canonical links and sitemap.xml are generated from it at build time.
+  siteOrigin: 'https://earth-observation-demo-dc30d4676-1302277736.tcloudbaseapp.com',
   contact: {
-    email: 'contact@example.com',
-    wechatNote: {
-      zh: '后续可在 src/data/cosmos.js 中填入你的公开邮箱、GitHub 主页与各平台账号链接。',
-      en: 'Configure your public email, GitHub profile, and social links in src/data/cosmos.js.',
-    },
-    channels: [
-      { label: 'GitHub', value: { zh: '即将公开 / 绑定中', en: 'Pending public bind' }, href: null },
-      { label: 'CloudBase', value: { zh: '线上演示域', en: 'Online demo host' }, href: 'https://earth-observation-demo-dc30d4676-1302277736.tcloudbaseapp.com' },
-      { label: 'Email', value: { zh: '预留联系邮箱', en: 'Contact email slot' }, href: null, copyValue: 'contact@example.com' },
+    // Every channel renders only when it has a value. Unfilled channels stay hidden on the
+    // public site; on localhost a "待补充" hint lists them (see DevHint.jsx).
+    email: null, // e.g. 'you@domain.com'
+    github: null, // e.g. 'https://github.com/<username>'
+    extra: [
+      // { label: 'Bilibili', href: 'https://space.bilibili.com/...', value: { zh: '视频', en: 'Videos' } },
     ],
+  },
+};
+
+/**
+ * Who this site belongs to. Leave a field null to hide it; the codename is used as a fallback.
+ */
+export const OWNER = {
+  name: null, // e.g. { zh: '张三', en: 'San Zhang' }
+  role: {
+    zh: '体系仿真 · 智能体系统 · 交互仪器工程师',
+    en: 'Simulation · Agent Systems · Interactive Instruments Engineer',
+  },
+  now: {
+    zh: '正在做：联合观测平台迭代、Muse Office 智能体工作室接入真实工作流',
+    en: 'Now: iterating the Joint Observation platform and wiring Muse Office into live workflows',
+  },
+  availability: {
+    zh: '欢迎交流合作',
+    en: 'Open to conversations & collaboration',
   },
 };
 
@@ -128,7 +147,7 @@ export const DOMAINS = [
     slug: 'simulation',
     no: '01',
     orbit: 1,
-    phase: 0.45,
+    phase: 0.78,
     eccentricity: 0.08,
     periapsisDeg: -18,
     shape: 'concentric',
@@ -171,6 +190,20 @@ export const DOMAINS = [
         version: '0.1.2 · /joint-observation/',
         role: { zh: '平台架构 · 仿真内核 · 发行体系', en: 'Platform architecture · Simulation · Release' },
         stack: ['Cesium', 'satellite.js', 'Web Workers', 'JavaScript', 'Node.js', 'Puppeteer'],
+        brief: {
+          problem: {
+            zh: '多星多轨道的协同观测，既要算得准、能复核，又要在汇报现场让非专业听众看懂。原有工程能力堆在一起，场景格式不断演化，难以维护。',
+            en: 'Multi-orbit coordinated observation must be precise and reviewable, yet readable to non-specialists in a live briefing. Capabilities had piled up and the scene format kept drifting.',
+          },
+          approach: {
+            zh: '在开源 God’s Eye View 底座上重构为五层微内核加能力插件；场景格式按 `gev-scene/20–23` 线性迁移，链路预算、多星定位等领域能力以插件挂载。',
+            en: 'Rebuilt on the open-source God’s Eye View into a five-layer microkernel with capability plugins; scenes migrate linearly through `gev-scene/20–23`, domain features (link budget, geolocation) dock as plugins.',
+          },
+          outcome: {
+            zh: '云端 `/joint-observation/` 免后端可直接交互 7 组示例场景，本地工作版与云端版同构交付。',
+            en: 'Serverless `/joint-observation/` runs 7 sample scenes in the browser; the local workspace and cloud build ship from one codebase.',
+          },
+        },
         basis: {
           zh: '基于开源 God’s Eye View（MIT）底座二次开发。',
           en: 'Extended from the open-source God’s Eye View (MIT).',
@@ -208,7 +241,36 @@ export const DOMAINS = [
             },
           },
         ],
-        media: [],
+        media: [
+          {
+            type: 'image',
+            src: 'portal-assets/media/joint-observation/coverage-global.webp',
+            w: 1440,
+            h: 900,
+            caption: { zh: '全星座 276 颗卫星全球覆盖与时间轴回放', en: '276-satellite constellation global coverage & timeline playback' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/joint-observation/geolocation-track.webp',
+            w: 1440,
+            h: 900,
+            caption: { zh: '多星协同 TDOA/FDOA 定位求解与 CEP50 误差椭圆', en: 'Multi-satellite TDOA/FDOA geolocation & CEP50 error ellipse' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/joint-observation/antenna-link.webp',
+            w: 1440,
+            h: 922,
+            caption: { zh: '三维天线方向图与星地合作链路预算', en: '3D antenna pattern & cooperative link budget' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/joint-observation/isochrones.webp',
+            w: 1440,
+            h: 900,
+            caption: { zh: '协同定位等时线与区域目标态势视图', en: 'Geolocation isochrones & regional target posture' },
+          },
+        ],
         entry: {
           cloud: '/joint-observation/',
           local: 'http://127.0.0.1:4199/?workspace=constellation',
@@ -231,6 +293,20 @@ export const DOMAINS = [
         version: '0.1.0-rc.1',
         role: { zh: '系统架构 · 三维引擎 · 交互设计', en: 'Architecture · 3D engine · Interaction' },
         stack: ['React 19', 'TypeScript', 'React Three Fiber', 'Cesium', 'MapLibre', 'Zustand', 'Fastify', 'Vitest', 'Playwright'],
+        brief: {
+          problem: {
+            zh: '“物理世界看到了什么”和“数字模型推断了什么”通常分在两套界面里，推理链条断裂，证据和结论对不上。',
+            en: 'What the physical world shows and what the digital model infers usually live in separate tools, so evidence and conclusions drift apart.',
+          },
+          approach: {
+            zh: '把两个世界放进同一空间坐标与时间状态：实景、数字、双球、叠合四种世界态，八个分析视角全部读同一份事件证据模型。',
+            en: 'Put both worlds in one spatial frame and timeline: four world states, eight lenses, all reading one event-evidence model.',
+          },
+          outcome: {
+            zh: '可交互三维沙盘上线 `/earth-hypervolume/`，147 项单元测试与 11 项端到端测试守住同源一致性。',
+            en: 'Interactive 3D sandbox live at `/earth-hypervolume/`, guarded by 147 unit and 11 end-to-end tests.',
+          },
+        },
         overview: {
           zh: '从联合观测同源脉络演化出的三维认知实验体：把“物理观测世界”与“数字认知世界”放进同一空间坐标系，以实景、数字、双球、叠合四态与八类同源视角展示证据推理闭环。',
           en: 'An interactive 3D cognition prototype evolved alongside Joint Observation—juxtaposing physical observation and digital cognition across four world states and eight single-source analytical lenses.',
@@ -264,7 +340,36 @@ export const DOMAINS = [
             },
           },
         ],
-        media: [],
+        media: [
+          {
+            type: 'image',
+            src: 'portal-assets/media/earth-hypervolume/digital-hypervolume.webp',
+            w: 1280,
+            h: 800,
+            caption: { zh: '数字认知超体：多尺度电磁谱面与晶格流场', en: 'Digital cognitive hypervolume: spectral surface & lattice flow' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/earth-hypervolume/twin-dual-world.webp',
+            w: 1024,
+            h: 1019,
+            caption: { zh: '物理观测球与数字认知球双世界并置与总线同步', en: 'Dual-world alignment: physical space network synced with digital hypervolume' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/earth-hypervolume/slice-analysis.webp',
+            w: 1024,
+            h: 576,
+            caption: { zh: '空间切片与八视角同源事件证据联动面板', en: 'Spatial slicing & single-source analytical lenses' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/earth-hypervolume/cislunar-orbit.webp',
+            w: 1280,
+            h: 800,
+            caption: { zh: '地月空间与多轨道态势演进全景', en: 'Cislunar & multi-orbit posture panorama' },
+          },
+        ],
         entry: {
           cloud: '/earth-hypervolume/',
           local: 'http://127.0.0.1:4173/',
@@ -278,7 +383,7 @@ export const DOMAINS = [
     slug: 'systems',
     no: '02',
     orbit: 2,
-    phase: 2.35,
+    phase: 2.05,
     eccentricity: 0.06,
     periapsisDeg: 42,
     shape: 'diamond',
@@ -321,6 +426,21 @@ export const DOMAINS = [
         version: 'V1 · /office/',
         role: { zh: '产品架构 · 全栈 · 3D 场景', en: 'Product architecture · Full-stack · 3D scene' },
         stack: ['React 19', 'Three.js', 'GLB', 'Node.js', 'SSE', 'Vite'],
+        noteSlug: 'super-agent-architecture',
+        brief: {
+          problem: {
+            zh: '多个 AI 智能体并行干活时，谁在做什么、谁卡住了、哪些产物等人确认，在聊天窗口和后台表格里都很难一眼看清。',
+            en: 'When several AI agents work in parallel, who is doing what, who is stuck and what awaits sign-off is hard to see in chat logs or admin tables.',
+          },
+          approach: {
+            zh: '用 L0–L4 五层治理和七步任务闭环约束协作，再把它空间化成一座三维工作室：老板席、主管工位、公共看板、执行节点和产物文件柜。',
+            en: 'Constrain collaboration with L0–L4 governance and a seven-step loop, then spatialize it as a 3D studio: owner desk, lead stations, shared boards, execution nodes and deliverable cabinets.',
+          },
+          outcome: {
+            zh: '公网 `/office/` 纯前端可看可编排；本地启动 Node 伴侣后接管真实工作目录。角色、场景与动作资产见「04 计算媒介」。',
+            en: 'Static `/office/` for showcase and choreography; a local Node companion takes over the real workspace. Character, scene and motion assets are documented under domain 04.',
+          },
+        },
         overview: {
           zh: '把老板席、三位平级主管、公共资源看板、分布式执行节点与产物文件柜放进一座可布置的三维工作室。既可纯前端静态运行，也能连接本地 Node 伴侣读写工作区状态与文件。',
           en: 'Places human decision-makers, three lead agents, shared resource walls, execution nodes and deliverable cabinets in a configurable 3D studio supporting both static web showcase and local Node companion mode.',
@@ -354,7 +474,39 @@ export const DOMAINS = [
             },
           },
         ],
-        media: [],
+        media: [
+          {
+            type: 'image',
+            src: 'portal-assets/media/muse-office/studio-live.webp',
+            w: 1440,
+            h: 860,
+            wide: true,
+            caption: { zh: 'Muse Office 实机运行界面：3D 三主管工位、墙面公共资源架与右侧决策队列', en: 'Muse Office live interface: 3D lead stations, shared resource wall & decision queue' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/muse-office/office-diagram-v8.webp',
+            w: 1536,
+            h: 1024,
+            caption: { zh: 'Super Agent 办公室 v8：L0 老板席到 L4 工具间的五层结构与七步闭环', en: 'Super Agent office v8: five layers from L0 owner desk to L4 tool room, with the seven-step loop' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/muse-office/architecture-v2.webp',
+            w: 1600,
+            h: 900,
+            caption: { zh: '多智能体协作架构 V2.0：人机交互、智能指挥、分布式执行与本机能力四层', en: 'Multi-agent architecture V2.0: interaction, orchestration, distributed execution and local capability layers' },
+          },
+          {
+            type: 'video',
+            src: 'portal-assets/media/window-office/handoff-loop.mp4',
+            poster: 'portal-assets/media/window-office/handoff-loop.webp',
+            w: 864,
+            h: 544,
+            wide: true,
+            caption: { zh: '窗边办公室：创作者送稿、指挥取稿归座的连续交接（Blender 样片）', en: 'Window office: creator delivers, chief collects and returns to seat (Blender preview)' },
+          },
+        ],
         entry: {
           cloud: '/office/',
           local: 'http://127.0.0.1:3789/',
@@ -368,7 +520,7 @@ export const DOMAINS = [
     slug: 'instruments',
     no: '03',
     orbit: 3,
-    phase: 4.2,
+    phase: 3.65,
     eccentricity: 0.1,
     periapsisDeg: 115,
     shape: 'tilted',
@@ -411,15 +563,53 @@ export const DOMAINS = [
         version: 'Stage 0',
         role: { zh: '系统规划 · 交互范式探索', en: 'System blueprint · Interaction R&D' },
         stack: ['WebGL / WebGPU', 'Time–Frequency Canvas', 'Adapter Pipeline'],
+        brief: {
+          problem: {
+            zh: '专业频谱分析工具往往把瀑布图、瞬时切片和空间态势拆成彼此割裂的窗口，高动态数据下读数容易被面板遮挡。',
+            en: 'Spectrum tools often split waterfalls, instantaneous slices and spatial maps into disconnected windows where overlays occlude critical readouts.',
+          },
+          approach: {
+            zh: '先把时间—频率—空间统一进一套联动坐标模型，渲染层只面向脱敏适配器接口，与底层真实或合成信号流解耦。',
+            en: 'Unify time, frequency and space inside one linked coordinate model while keeping rendering strictly decoupled behind signal adapters.',
+          },
+          outcome: {
+            zh: '目前完成坐标抽象与适配器协议设计，下一步构建可交互合成流原型。',
+            en: 'Coordinate model and adapter contract defined; next step is an interactive synthetic-stream prototype.',
+          },
+        },
         overview: {
           zh: '旨在打通高动态频谱瀑布图、瞬时切片与空间分布之间的交互断层，通过脱敏适配器架构支持合成演示流与离线样本切换验证。当前处于架构蓝图与交互预研阶段。',
           en: 'Designed to unify dynamic waterfalls, spectral slices and spatial views in one synchronized coordinate frame, backed by pluggable signal adapters. Currently at blueprint stage.',
         },
-        figures: [
-          { value: '0', label: { zh: '当前阶段', en: 'Current stage' } },
-          { value: '3D', label: { zh: '时·频·空联动', en: 'T–F–S coupling' } },
-          { value: '∞', label: { zh: '适配器扩展', en: 'Adapter slots' } },
-          { value: 'TBD', label: { zh: '首版发布', en: 'First release' } },
+        figures: [],
+        roadmap: [
+          {
+            phase: 'M1',
+            status: 'active',
+            title: { zh: '坐标抽象与脱敏适配器契约', en: 'T–F–S Coordinate & Adapter Contract' },
+            note: {
+              zh: '定义时频空统一采样窗口、离线样本包格式与 WebWorker 解码接口。',
+              en: 'Define unified time–frequency–space windows, offline sample schemas and worker decoding contracts.',
+            },
+          },
+          {
+            phase: 'M2',
+            status: 'planned',
+            title: { zh: 'WebGPU / WebGL2 零遮挡瀑布绘制器', en: 'WebGPU / WebGL2 Waterfall Canvas' },
+            note: {
+              zh: '完成 60fps 滚屏瀑布图、游标联动切片与克制频谱语义色表。',
+              en: 'Ship a 60fps scrolling waterfall, crosshair-synced slices and restrained spectral colour maps.',
+            },
+          },
+          {
+            phase: 'M3',
+            status: 'planned',
+            title: { zh: '辅助特征标注回路与公开演示', en: 'Assisted Annotation Loop & Public Demo' },
+            note: {
+              zh: '接入合成多信号演示流与人机确认标注流程，作为子路径在线发布。',
+              en: 'Connect synthetic signal streams with human-verified feature cues as a hosted subpath demo.',
+            },
+          },
         ],
         points: [
           {
@@ -458,87 +648,320 @@ export const DOMAINS = [
     slug: 'media',
     no: '04',
     orbit: 4,
-    phase: 5.55,
+    phase: 5.05,
     eccentricity: 0.09,
     periapsisDeg: -65,
-    shape: 'dashed',
+    shape: 'cross',
     insetType: 'lissajous',
     accent: '#D9A75A',
     quadrantPillarId: 'aesthetics',
-    status: 'incubating',
+    status: 'active',
     visibility: 'featured',
-    name: { zh: '计算媒介与视觉生成', en: 'Computational Media & Generative Aesthetics' },
-    plateLabel: { zh: '计算媒介与视觉生成', en: 'Computational Media' },
-    latin: 'Typography, Sound, Motion & Imagery',
+    name: { zh: '计算媒介与视觉设计', en: 'Computational Media & Visual Design' },
+    plateLabel: { zh: '计算媒介与视觉设计', en: 'Computational Media' },
+    latin: 'Character, Scene, Motion & Interface',
     line: {
-      zh: '文字排版、声音律动、动态图形、人像与风景数字表达',
-      en: 'Experimental studies in kinetic type, sound, motion, portraiture & landscape',
+      zh: '角色造型、场景动画、动作编排与界面设计系统',
+      en: 'Character design, scene animation, motion choreography & interface systems',
     },
     overview: {
-      zh: '对应星核第四象限「设计美学」。在硬核仿真与系统工程之外保留一片纯粹探索“审美、感知与数字表达”的轨道，聚焦文字、音乐、美术、动画以及人像风景的算法转译。',
-      en: 'Grounded in Quadrant IV (Design Aesthetics). Dedicated to expressive inquiry—using kinetic typography, audio-reactive shaders and procedural geometry for text, sound, motion and imagery.',
+      zh: '对应星核第四象限「设计美学」。工程系统要先被看见、被喜欢，才会被使用。这条轨道收纳角色造型、场景搭建、动作编排与界面排版：它们是独立作品，也是其他领域项目的视觉底座。',
+      en: 'Grounded in Quadrant IV (Design Aesthetics). Systems get used once they are seen and liked. This orbit holds character, scene, motion and interface work—standalone pieces that also form the visual foundation of the other domains.',
     },
     axes: {
-      science: { zh: '声画同步、实时着色器与帧率预算', en: 'Audio-visual sync & real-time shader budgets' },
-      philosophy: { zh: '工程理性与艺术直觉的双向校准', en: 'Calibrating engineering rigor with intuition' },
-      ergonomics: { zh: '有呼吸感的阅读与沉浸浏览节奏', en: 'Rhythmic reading & unhurried visual pacing' },
-      aesthetics: { zh: '文字秩序、光影氛围与克制构图', en: 'Typographic order, atmosphere & poise' },
+      science: { zh: '共享骨架、动作烘焙与可复现编排脚本', en: 'Shared rigs, baked actions & reproducible choreography' },
+      philosophy: { zh: '作品同时服务工程项目的视觉底座', en: 'Craft that doubles as engineering foundation' },
+      ergonomics: { zh: '阅读节奏、键盘可达与减弱动效', en: 'Reading rhythm, keyboard reach & reduced motion' },
+      aesthetics: { zh: '毛绒材质、柔光布景与克制排版', en: 'Plush materials, soft light & restrained type' },
     },
     weights: [0.14, 0.16, 0.2, 0.5],
     moons: [
       {
-        id: 'media-sandbox',
+        id: 'muse-character',
         code: '04.1',
-        name: { zh: '媒介实验序列（筹备中）', en: 'Media Studies Series (Incubating)' },
-        latin: 'Text · Sound · Painting · Motion · Portrait & Landscape',
+        name: { zh: 'Muse 角色造型', en: 'Muse Character Design' },
+        latin: 'Muse Character Sheet',
         line: {
-          zh: '预留承载文字动态排版、音乐频谱美术、人像与风景数字画作的系列小行星位',
-          en: 'Reserved satellite series for kinetic text, generative audio-art, motion and digital imagery studies',
+          zh: '三位 Muse 的造型、服装与步态，Muse Office 的角色资产',
+          en: 'Form, wardrobe and gait of the three Muses—character assets of Muse Office',
         },
-        status: 'incubating',
+        status: 'active',
         visibility: 'active',
-        year: '2026+',
-        version: 'Incubating',
-        role: { zh: '创意编程 · 视觉导演 · 着色器实验', en: 'Creative coding · Visual direction · Shaders' },
-        stack: ['GLSL Shaders', 'Web Audio API', 'Canvas 2D', 'Kinetic Typography'],
+        year: '2026',
+        version: 'Chief + 2 outfits',
+        role: { zh: '角色设计 · Blender 建模 · 绑定与步态', en: 'Character design · Blender modeling · Rig & gait' },
+        stack: ['Blender', 'Python (bpy)', 'glTF / GLB', 'Three.js'],
+        brief: {
+          problem: {
+            zh: '智能体工作室需要一组能长期出镜的角色：亲和但不幼稚，三人一眼可分，还要共用同一套骨架，动作才能复用。',
+            en: 'The agent studio needed a cast that could appear everywhere: friendly but not childish, instantly distinguishable, and sharing one rig so motion can be reused.',
+          },
+          approach: {
+            zh: '以指挥为母模定比例并修正侧面轮廓；三套服装（蓝西装指挥、黑夹克探索员、绿西装创作者）沿用同一套骨架与蒙皮，导出 GLB 供 Three.js 场景加载。',
+            en: 'Use the chief as master model, fix the profile silhouette, then dress three outfits (navy chief, black-jacket explorer, green creator) on one shared rig and skin, exported as GLB for Three.js.',
+          },
+          outcome: {
+            zh: '三位角色已作为 GLB 资产接入 Muse Office 三维工作室，并配有原地步行循环。',
+            en: 'All three ship as GLB assets inside the Muse Office 3D studio, with an in-place walk cycle.',
+          },
+        },
         overview: {
-          zh: '该领域目前尚在素材整理与构思阶段。未来每一个成型的小作品——无论是交互式诗歌排版、声音驱动粒子画、还是摄影与人像风景的 WebGL 重构——都将作为一颗独立小行星挂载在这条琥珀色轨道上。',
-          en: 'Currently in curation and early prototyping. Future standalone pieces—kinetic poetry, audio-driven canvases, or WebGL reconstructions of portraiture and landscape—will dock along this ochre orbit as independent moons.',
+          zh: '这组角色服务于「02 自主系统」里的 Muse Office：每位 Muse 对应一个智能体席位。造型阶段先定母模比例，再做服装与步态，所有动作片段三人通用。',
+          en: 'The cast serves Muse Office in domain 02—each Muse represents an agent seat. Proportions were fixed on the master model first, then wardrobe and gait; every motion clip works for all three.',
         },
         figures: [
-          { value: '5', label: { zh: '探索媒介', en: 'Media forms' } },
-          { value: '0', label: { zh: '已发布作品', en: 'Published' } },
-          { value: '60fps', label: { zh: '目标帧率', en: 'Target cadence' } },
-          { value: 'OPEN', label: { zh: '孵化状态', en: 'Status' } },
+          { value: '3', label: { zh: '角色服装', en: 'Outfits' } },
+          { value: '1', label: { zh: '共享骨架', en: 'Shared rig' } },
+          { value: '0.82×', label: { zh: '统一入场比例', en: 'Scene scale' } },
+          { value: 'GLB', label: { zh: '交付格式', en: 'Delivery' } },
         ],
         points: [
           {
-            title: { zh: '文字与编辑动效', en: 'Kinetic typography' },
+            title: { zh: '母模与轮廓', en: 'Master model & silhouette' },
             body: {
-              zh: '把中文与拉丁字体的结构张力作为核心图形材料，探索有呼吸感的阅读体验。',
-              en: 'Treating CJK and Latin typographic tension as primary visual material for rhythmic reading.',
+              zh: '指挥定稿母模站高约 2.03 BU，以 0.82 倍统一入场；侧面轮廓按调整前后对比图修正。',
+              en: 'The chief master stands ~2.03 BU and enters scenes at 0.82×; the side silhouette was corrected against a before/after comparison.',
             },
           },
           {
-            title: { zh: '音律与美术生成', en: 'Sound & generative visuals' },
+            title: { zh: '同骨架换装', en: 'One rig, three outfits' },
             body: {
-              zh: '从音乐律动与频率特征映射几何形变，保持低饱和极简美学而不流于绚烂喧嚣。',
-              en: 'Mapping acoustic dynamics to subtle geometric modulation without losing editorial restraint.',
+              zh: '三套服装共用骨架与蒙皮，任何动作片段都能直接套给三位角色。',
+              en: 'Outfits share skeleton and skinning, so any action clip applies to all three characters.',
             },
           },
           {
-            title: { zh: '人像与风景的数字转译', en: 'Portrait & landscape studies' },
+            title: { zh: '步态循环', en: 'Walk cycle' },
             body: {
-              zh: '结合景深、点云或笔触着色器对摄影、人像与自然风景做安静克制的空间化重塑。',
-              en: 'Reinterpreting photography, portraiture and landscapes through restrained depth-field and shader plates.',
+              zh: '行走时保留站姿的圆肚轮廓，只给身体少量自然起伏。',
+              en: 'Walking keeps the round standing silhouette with only a gentle natural bob.',
             },
           },
         ],
-        media: [],
+        media: [
+          {
+            type: 'image',
+            src: 'portal-assets/media/muse-character/wardrobe-lineup.webp',
+            w: 1188,
+            h: 471,
+            caption: { zh: '三套服装：指挥、探索员、创作者', en: 'Wardrobe: chief, explorer, creator' },
+          },
+          {
+            type: 'video',
+            src: 'portal-assets/media/muse-character/chief-walk-cycle.mp4',
+            poster: 'portal-assets/media/muse-character/chief-walk-cycle.webp',
+            w: 944,
+            h: 572,
+            caption: { zh: '指挥步行循环', en: 'Chief walk cycle' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/muse-character/chief-standing-views.webp',
+            w: 1100,
+            h: 700,
+            caption: { zh: '母模站姿：四分之三侧与正侧', en: 'Master stance: three-quarter and side views' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/muse-character/chief-profile-comparison.webp',
+            w: 960,
+            h: 644,
+            caption: { zh: '侧面轮廓：调整前 / 调整后', en: 'Profile silhouette: before / after' },
+          },
+        ],
+        entry: {
+          cloud: '/office/',
+          local: null,
+          label: { zh: '在数字办公中查看', en: 'See them in Muse Office' },
+        },
+        github: null,
+      },
+      {
+        id: 'window-office',
+        code: '04.2',
+        name: { zh: '窗边办公室 · 动作与交接', en: 'Window Office · Motion & Handoff' },
+        latin: 'Office Motion Kit & Handoff Choreography',
+        line: {
+          zh: '一次“送稿—审稿”交接的场景搭建、分镜与可复用办公动作库',
+          en: 'Scene, storyboard and a reusable office motion kit for one deliver-and-review handoff',
+        },
+        status: 'integrating',
+        visibility: 'active',
+        year: '2026',
+        version: 'Single-room MVP',
+        role: { zh: '场景搭建 · 分镜 · 动作编排', en: 'Set building · Storyboard · Motion choreography' },
+        stack: ['Blender 5.3', 'Python (bpy)', 'NLA', 'Three.js'],
+        brief: {
+          problem: {
+            zh: '要让智能体协作“看得见”，角色得在房间里真的干活：坐着用电脑、起身送稿、取稿归座，而且这些动作要能搬到别的工位。',
+            en: 'To make agent collaboration visible, characters must actually work in the room—type, get up, deliver, collect, sit back down—and the motion must transfer to other desks.',
+          },
+          approach: {
+            zh: '先做指挥的窗边办公室，用一次“创作者送样稿、指挥审稿”检验房间尺度与交接点；动作拆成可复用片段，由编排脚本按座位、来源盘、目标盘等空物体自动烘焙。',
+            en: 'Build the chief’s window office first and test scale and handoff points with one deliver-and-review task; split motion into reusable clips and let a script bake them against seat / source / target empties.',
+          },
+          outcome: {
+            zh: '完成 22.7 秒连续交接样片与动作试演；动作库加“套用到工位”脚本，可把整段交接迁移到其他办公室。',
+            en: 'A 22.7 s continuous handoff preview and a motion demo are done; the kit plus an apply-to-desk script moves the whole handoff into other rooms.',
+          },
+        },
+        overview: {
+          zh: '当前是单间最小可运行场景：从进门送稿到指挥取稿归座可连续排演，也能追加下一份稿件。桌椅尺度、交接点和镜头验证后会复用到另外两间办公室。',
+          en: 'Currently a single-room MVP: the full deliver-to-reseat sequence plays continuously and can queue the next document. Desk scale, handoff points and cameras will be reused for the other two rooms.',
+        },
+        figures: [
+          { value: '30', label: { zh: '帧率 fps', en: 'Frame rate' } },
+          { value: '72', label: { zh: '用电脑循环帧', en: 'Typing loop frames' } },
+          { value: '6', label: { zh: '动作同步标记', en: 'Sync markers' } },
+          { value: '22.7s', label: { zh: '交接样片', en: 'Handoff preview' } },
+        ],
+        points: [
+          {
+            title: { zh: '可复用动作片段', en: 'Reusable action clips' },
+            body: {
+              zh: '用电脑 72 帧一循环；扶椅落地与重新上椅是两段独立过渡；取件、放件和小步走都能单独追加。',
+              en: 'Typing loops every 72 frames; getting off and back onto the chair are separate transitions; pick, place and short steps can be appended individually.',
+            },
+          },
+          {
+            title: { zh: '空物体驱动编排', en: 'Empty-driven choreography' },
+            body: {
+              zh: '在场景里放好座位、来源盘、目标盘三个空物体和可选路线点，脚本即生成可编辑的角色与文件关键帧。',
+              en: 'Place seat, source and target empties plus optional waypoints; the script generates editable character and document keyframes.',
+            },
+          },
+          {
+            title: { zh: '多角色同步交接', en: 'Multi-character sync' },
+            body: {
+              zh: '两位角色各有时间轴、共享同一份文件对象，用 `aisle.clear`、`paper.onTray` 等标记衔接，互不抢道。',
+              en: 'Each performer has its own timeline but shares one document object; markers like `aisle.clear` and `paper.onTray` keep them from colliding.',
+            },
+          },
+        ],
+        media: [
+          {
+            type: 'video',
+            src: 'portal-assets/media/window-office/handoff-loop.mp4',
+            poster: 'portal-assets/media/window-office/handoff-loop.webp',
+            w: 864,
+            h: 544,
+            caption: { zh: '送稿与取稿连续样片', en: 'Continuous deliver-and-collect preview' },
+          },
+          {
+            type: 'video',
+            src: 'portal-assets/media/window-office/motion-kit-demo.mp4',
+            poster: 'portal-assets/media/window-office/motion-kit-demo.webp',
+            w: 640,
+            h: 426,
+            caption: { zh: '办公动作试演：用电脑、上下椅、取放件', en: 'Motion kit demo: typing, chair transitions, pick & place' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/window-office/handoff-storyboard.webp',
+            w: 1400,
+            h: 416,
+            wide: true,
+            caption: { zh: '摆位分镜：送稿全景、柜前放稿、桌边审稿', en: 'Blocking storyboard: delivery, tray drop, desk review' },
+          },
+        ],
         entry: {
           cloud: null,
           local: null,
-          label: { zh: '素材筹备中', en: 'Curating studies' },
+          label: { zh: 'Blender 工程 · 本地交付', en: 'Blender project · local asset' },
+          note: {
+            zh: '动作与场景以 Blender 工程交付，上方为渲染样片；网页版排演会随 Muse Office 一起上线。',
+            en: 'Delivered as Blender projects—previews above. Web playback will ship with Muse Office.',
+          },
+        },
+        github: null,
+      },
+      {
+        id: 'portal-design',
+        code: '04.3',
+        name: { zh: '本站设计系统', en: 'This Site’s Design System' },
+        latin: 'ARCH·CORE Plate System',
+        line: {
+          zh: '把个人主页做成一套可交互的技术图纸：天文星历、编辑排版与单一强调色',
+          en: 'A personal site as an interactive drawing set: ephemeris plates, editorial type and one accent colour',
+        },
+        status: 'live',
+        visibility: 'active',
+        year: '2026',
+        version: 'v3.0',
+        role: { zh: '视觉设计 · 前端实现', en: 'Visual design · Front-end' },
+        stack: ['React 19', 'SVG', 'Web Audio', 'Vite', 'Geist / Noto Sans SC'],
+        noteSlug: 'portal-design-system',
+        brief: {
+          problem: {
+            zh: '第一版用了玻璃卡片、青紫渐变、满屏图标与胶囊按钮，字号字重随意，信息没有主次，像随处可见的科幻模板。',
+            en: 'v1 used glass cards, cyan-violet gradients, icons everywhere and pill buttons; type was arbitrary and nothing had hierarchy—a generic sci-fi template.',
+          },
+          approach: {
+            zh: '以天文星历表、NASA 图形标准手册和瑞士排版为参照：单一强调色、两族字体两种字重、发丝线代替卡片、每页一个视觉焦点，整站按图号组织成一套图集。',
+            en: 'Reference ephemeris tables, the NASA graphics standards manual and Swiss typography: one accent, two families and two weights, hairlines instead of cards, one focal point per page, the whole site numbered as a drawing set.',
+          },
+          outcome: {
+            zh: '主星图以开普勒轨道实时运行、悬停按领域显色，并遵循减弱动效偏好。你正在浏览的就是成品。',
+            en: 'The main plate runs live Keplerian orbits, colours by domain on hover and honours reduced-motion. You are looking at the result.',
+          },
+        },
+        overview: {
+          zh: '设计规范从 v1 到 v3 的演进记录在札记里。状态用形状区分而不用颜色，SVG 标签用底色描边压掉穿过它的轨道线，开场有约 1.5 秒的“仪器校准”动画。',
+          en: 'The evolution from v1 to v3 is written up in Notes. Status is encoded by shape rather than colour, SVG labels knock out orbit lines with a background stroke, and the plate opens with a ~1.5 s calibration sequence.',
+        },
+        figures: [
+          { value: '1', label: { zh: '强调色', en: 'Accent colour' } },
+          { value: '2', label: { zh: '字体族', en: 'Type families' } },
+          { value: '2', label: { zh: '字重', en: 'Weights' } },
+          { value: '12', label: { zh: '栏网格', en: 'Column grid' } },
+        ],
+        points: [
+          {
+            title: { zh: '形状编码状态', en: 'Status by shape' },
+            body: {
+              zh: '实心强调点为在线，实心白点为工程基线，环加内点为接入中，虚线环为规划中。',
+              en: 'Filled accent dot = live, filled white = baseline, ring with dot = integrating, dashed ring = planned.',
+            },
+          },
+          {
+            title: { zh: '图集化', en: 'Drawing-set structure' },
+            body: {
+              zh: '每页是一张图纸：刊头图号、四角套准标记、底层 120px 十字网格与图签式页脚。',
+              en: 'Every page is a sheet: sheet numbers in the masthead, registration marks, a 120 px cross grid and a title-block footer.',
+            },
+          },
+          {
+            title: { zh: '克制的动效', en: 'Restrained motion' },
+            body: {
+              zh: '轨道慢速运转，悬停时平滑减速到 6%；路由切换淡入加 12px 位移，320ms。',
+              en: 'Orbits drift slowly and ease to 6% on hover; route transitions fade in with a 12 px rise over 320 ms.',
+            },
+          },
+        ],
+        media: [
+          {
+            type: 'image',
+            src: 'portal-assets/media/portal/home-desktop.webp',
+            w: 1440,
+            h: 900,
+            caption: { zh: '主星图 · 桌面', en: 'Main plate · desktop' },
+          },
+          {
+            type: 'image',
+            src: 'portal-assets/media/portal/resume-desktop.webp',
+            w: 1440,
+            h: 900,
+            caption: { zh: '履历页 · 编辑排版', en: 'Resume · editorial layout' },
+          },
+        ],
+        entry: {
+          cloud: null,
+          local: null,
+          label: { zh: '你正在浏览本站', en: 'You are here' },
+          note: {
+            zh: '本站即作品本身；设计规范全文见札记。',
+            en: 'The site is the piece; the full design spec is in Notes.',
+          },
         },
         github: null,
       },
@@ -581,11 +1004,19 @@ export const RESUME = {
     },
     {
       no: '03',
-      title: { zh: '自主协同与工程交付', en: 'Agent Systems & Delivery' },
-      items: ['L0–L4 Layered Governance', 'Node.js / Fastify / SSE', 'CloudBase Multi-App Hosting', 'Automated Release Pipelines'],
+      title: { zh: '自主协同与三维媒介', en: 'Agent Systems & 3D Media' },
+      items: ['L0–L4 Layered Governance', 'Node.js / Fastify / SSE', 'Blender / Python Rig & Motion', 'CloudBase Multi-App Hosting'],
     },
   ],
   ledger: [
+    {
+      period: '2026.11',
+      title: { zh: '个人工程门户 v3 内容与实证体系升级', en: 'Personal Engineering Portal v3 Content & Evidence Upgrade' },
+      note: {
+        zh: '重构门户信息架构：补全身份、项目案例叙事与实机音视频证据，落定 04 计算媒介领域并上线「札记」Markdown 专栏与独立预渲染路由。',
+        en: 'Upgraded portal architecture with owner identity, Problem–Approach–Outcome case briefs, live screenshots/loops, domain 04 assets, Markdown Notes and prerendered routes.',
+      },
+    },
     {
       period: '2026.11',
       title: { zh: '联合观测五阶段平台架构重构与云端上线', en: 'Joint Observation Five-Stage Platform Refactor & Cloud Launch' },
@@ -596,18 +1027,10 @@ export const RESUME = {
     },
     {
       period: '2026.11',
-      title: { zh: '星图、四象限星核与星路体系确立', en: 'Atlas, Four-Quadrant Core & Trajectory Established' },
+      title: { zh: '数字办公（Muse Office）、角色与动作管线', en: 'Muse Office, Character & Motion Pipeline' },
       note: {
-        zh: '建立工程科学、系统哲学、交互工学、设计美学四象限内核，与四大领域行星形成一一对应。',
-        en: 'Established the four-quadrant Star Core mapped 1-to-1 with the four engineering domain planets.',
-      },
-    },
-    {
-      period: '2026.11',
-      title: { zh: '数字办公（Muse Office）与 CloudBase 子路径架构', en: 'Muse Office & CloudBase Subpath Hosting' },
-      note: {
-        zh: '落地五层七步 3D 协作工作室，完成单托管桶 `/earth-hypervolume/`、`/office/` 与根门户隔离部署方案。',
-        en: 'Built the 3D Super Agent studio and isolated `/earth-hypervolume/`, `/office/` and root portal hosting on CloudBase.',
+        zh: '落地五层七步 3D 协作工作室，完成三套 Muse 共享骨架角色与窗边办公室交接动作库，并实现与 `/earth-hypervolume/` 的子路径隔离托管。',
+        en: 'Built the 3D Super Agent studio, shared-rig Muse characters and window-office handoff motion kit alongside isolated CloudBase subpath hosting.',
       },
     },
     {
@@ -623,9 +1046,10 @@ export const RESUME = {
 
 export const UI = {
   nav: {
-    home: { zh: '星图', en: 'Atlas' },
-    architecture: { zh: '星核', en: 'Core' },
-    resume: { zh: '星路', en: 'Path' },
+    home: { zh: '作品', en: 'Works' },
+    architecture: { zh: '方法', en: 'Method' },
+    resume: { zh: '履历', en: 'Resume' },
+    notes: { zh: '札记', en: 'Notes' },
     contact: { zh: '联络', en: 'Contact' },
     search: { zh: '搜索', en: 'Search' },
   },
@@ -634,20 +1058,22 @@ export const UI = {
     tilt: { zh: '倾角', en: 'Tilt' },
     motion: { zh: '运行', en: 'Run' },
     hold: { zh: '驻留', en: 'Hold' },
-    idleReadout: { zh: '00 · 四象限星核 // 点击进入星核', en: '00 · QUADRANT CORE // OPEN CORE' },
-    footerKeys: { zh: '1–4 进入领域 · 0 星核 · Ctrl K 搜索 · 悬停显色', en: '1–4 DOMAINS · 0 CORE · CTRL K SEARCH · HOVER TO INSPECT' },
+    idleReadout: { zh: '00 · 方法星核 // 点击进入', en: '00 · METHOD CORE // OPEN CORE' },
+    footerKeys: { zh: '1–4 进入领域 · 0 方法 · N 札记 · Ctrl K 搜索', en: '1–4 DOMAINS · 0 METHOD · N NOTES · CTRL K SEARCH' },
   },
   domain: {
-    back: { zh: '返回星图', en: 'Back to Atlas' },
+    back: { zh: '返回作品星图', en: 'Back to Works' },
     subplateTitle: { zh: '01 / 局部星域与项目小行星', en: '01 / Local Sub-Plate & Project Moons' },
-    overview: { zh: '项目概述', en: 'Overview' },
-    mechanisms: { zh: '核心机制', en: 'Core Mechanisms' },
-    mediaTitle: { zh: '演示媒体位（截图 / 短录屏预留）', en: 'Media Slot (Screenshots / Loop Preview)' },
-    mediaEmpty: {
-      zh: '预留媒体展示位：后续可直接填入高清界面截图或无声循环演示，方便公网访客无需启动本地服务即可直观预览。',
-      en: 'Reserved media gallery slot for screenshots or silent demo loops so online visitors can preview local-only tools immediately.',
-    },
-    alignment: { zh: '星核四象限坐标映射', en: 'Core Four-Quadrant Alignment' },
+    briefTitle: { zh: '案例摘要', en: 'Case Brief' },
+    briefProblem: { zh: '问题与约束', en: 'Problem & Constraints' },
+    briefApproach: { zh: '做法与取舍', en: 'Approach' },
+    briefOutcome: { zh: '结果与交付', en: 'Outcome' },
+    overview: { zh: '背景与脉络', en: 'Context' },
+    mechanisms: { zh: '技术机制', en: 'Technical Mechanisms' },
+    roadmapTitle: { zh: '阶段路线图', en: 'Milestone Roadmap' },
+    mediaTitle: { zh: '实机视图与演示', en: 'Visual Evidence & Demos' },
+    readNote: { zh: '阅读相关札记', en: 'Read related note' },
+    alignment: { zh: '方法四象限坐标映射', en: 'Method Four-Quadrant Alignment' },
     meta: {
       status: { zh: '状态', en: 'Status' },
       version: { zh: '版本', en: 'Version' },
@@ -655,45 +1081,58 @@ export const UI = {
       role: { zh: '角色', en: 'Role' },
       stack: { zh: '技术栈', en: 'Stack' },
       basis: { zh: '底座说明', en: 'Foundation' },
-      localEntry: { zh: '本地调试', en: 'Local URL' },
-      githubPending: { zh: 'GitHub · 仓库待公开', en: 'GitHub · Pending' },
+      localEntry: { zh: '本地工作台', en: 'Local workspace' },
       githubOpen: { zh: 'GitHub 仓库', en: 'GitHub Repo' },
       plannedNote: {
-        zh: '当前处于蓝图或素材筹备阶段，实机入口与开源仓库将在首个里程碑后绑定。',
-        en: 'Currently in blueprint or curation stage; live entry and repository will link after first milestone.',
+        zh: '当前处于蓝图规划与原型验证阶段，完成首个可用里程碑后开放体验入口。',
+        en: 'Currently in architecture and prototype R&D; a live entry will open after the first milestone.',
       },
       localOnlyPublicNote: {
-        zh: '当前主要以本地工作版交付；公网环境隐藏内网地址，后续同步云端子路径或补充演示录屏即可在此直接观看。',
-        en: 'Currently runs locally; intranet URLs are hidden on public hosts until cloud hosting or demo clips are attached.',
+        zh: '当前主要面向本地工程交付，公网版本提供上方实机图集与短片预览。',
+        en: 'Delivered primarily as a local workspace; online visitors can inspect the visual gallery and clips above.',
       },
       localOnlyLocalNote: {
-        zh: '当前运行在本地调试环境，可通过上方入口直达本机服务。',
-        en: 'Local environment detected—use the entry above to open the local service.',
+        zh: '已检测到本地运行环境，可通过上方入口打开本机工作台。',
+        en: 'Local environment detected—use the entry above to launch the workspace.',
       },
     },
   },
   arch: {
-    eyebrow: { zh: '00 / 星核 · 四象限总架构观', en: '00 / STAR CORE · FOUR QUADRANTS' },
-    title: { zh: '星核', en: 'Star Core' },
+    eyebrow: { zh: '00 / 方法（星核）· 四象限总架构观', en: '00 / METHOD (STAR CORE) · FOUR QUADRANTS' },
+    title: { zh: '方法 · 星核', en: 'Method · Core' },
     quadrantFig: { zh: '图 02 — 四象限星核坐标分布', en: 'FIG. 02 — FOUR-QUADRANT CORE PLOT' },
     quadrantNote: {
-      zh: '四条正交坐标轴（工程科学、系统哲学、交互工学、设计美学）将星核划分为四个象限，分别对应一颗领域行星。悬停节点可查看其在四轴上的重心多边形。',
+      zh: '四条正交坐标轴（工程科学、系统哲学、交互工学、设计美学）将方法星核划分为四个象限，分别对应一颗领域行星。悬停节点可查看其在四轴上的重心多边形。',
       en: 'Four orthogonal axes divide the core into four quadrants corresponding 1-to-1 with the four domain planets. Hover any node to inspect its four-axis profile.',
     },
     pillarsTitle: { zh: '四象限学科坐标', en: 'Four Quadrant Disciplines' },
     matrixTitle: { zh: '跨领域四象限映射矩阵', en: 'Cross-Domain Quadrant Matrix' },
-    switchResume: { zh: '前往星路 →', en: 'Path / Resume →' },
+    switchResume: { zh: '前往履历 →', en: 'Resume →' },
   },
   resume: {
-    eyebrow: { zh: '00 / 星路 · 工程履历与演进', en: '00 / PATH · BUILDER TRAJECTORY' },
-    switchArch: { zh: '前往星核 →', en: 'Star Core →' },
+    eyebrow: { zh: '00 / 履历（星路）· 工程实践与演进', en: '00 / RESUME (PATH) · BUILDER TRAJECTORY' },
+    switchArch: { zh: '前往方法 →', en: 'Method →' },
+    printBtn: { zh: '打印 / 导出 PDF', en: 'Print / Export PDF' },
     capTitle: { zh: '01 / 能力谱系', en: '01 / Capabilities' },
-    sysTitle: { zh: '02 / 领域行星与卫星项目', en: '02 / Domains & Project Moons' },
+    sysTitle: { zh: '02 / 领域行星与项目索引', en: '02 / Domains & Projects' },
     ledgerTitle: { zh: '03 / 演进记录', en: '03 / Evolution Ledger' },
-    contactTitle: { zh: '04 / 坐标与联络', en: '04 / Coordinates' },
+    contactTitle: { zh: '04 / 联络与在线入口', en: '04 / Channels & Entry' },
+    contactPublicHint: {
+      zh: '各项目线上演示均托管于 CloudBase 公开站点；更多交流渠道与源码仓库陆续整理公开中。',
+      en: 'Live project demos are hosted on CloudBase; additional public channels and source repositories are being curated.',
+    },
+  },
+  notes: {
+    eyebrow: { zh: '00 / 札记 · 架构记录与设计拆解', en: '00 / NOTES · ARCHITECTURE & DESIGN LOGS' },
+    title: { zh: '工程札记', en: 'Engineering Notes' },
+    lead: {
+      zh: '围绕多智能体协作、科学可视化与技术图版排版写下的实践复盘与笔记。',
+      en: 'Field notes and architectural breakdowns on multi-agent systems, visualization and editorial UI.',
+    },
+    backList: { zh: '返回札记列表', en: 'All Notes' },
   },
   cmd: {
-    placeholder: { zh: '搜索星图领域、小行星项目、星核或星路…', en: 'Jump to domain, project moon, core or path…' },
+    placeholder: { zh: '搜索作品领域、项目、方法、履历或札记…', en: 'Jump to domain, project, method, resume or note…' },
     empty: { zh: '无匹配条目', en: 'No matching entries' },
     esc: { zh: 'ESC 关闭', en: 'ESC TO CLOSE' },
   },

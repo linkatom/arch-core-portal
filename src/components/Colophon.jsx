@@ -1,18 +1,31 @@
 import React from 'react';
 import { CORE, DOMAINS, UI } from '../data/cosmos.js';
+import { NOTES } from '../data/notes.js';
 
 /**
  * Every page is treated as one sheet of a drawing set:
- * 01 Atlas · 02 Core · 03 Path, with domain monographs as detail sheets of 01.
+ * 01 Works · 02 Method · 03 Resume · 04 Notes, with detail sheets 01.0n / 04.0n.
  */
 export function sheetFor(route) {
-  if (route.view === 'architecture') return { code: '02/03', name: UI.nav.architecture };
-  if (route.view === 'resume') return { code: '03/03', name: UI.nav.resume };
+  if (route.view === 'architecture') return { code: '02/04', name: UI.nav.architecture };
+  if (route.view === 'resume') return { code: '03/04', name: UI.nav.resume };
+  if (route.view === 'notes') {
+    if (route.slug) {
+      const idx = NOTES.findIndex((n) => n.slug === route.slug);
+      if (idx >= 0) {
+        return {
+          code: `04.0${idx + 1}`,
+          name: NOTES[idx].title,
+        };
+      }
+    }
+    return { code: '04/04', name: UI.nav.notes };
+  }
   if (route.view === 'domain') {
     const domain = DOMAINS.find((d) => d.slug === route.slug) || DOMAINS[0];
     return { code: `01.${domain.no}`, name: domain.plateLabel || domain.name };
   }
-  return { code: '01/03', name: UI.nav.home };
+  return { code: '01/04', name: UI.nav.home };
 }
 
 export default function Colophon({ route, lang, t }) {
@@ -34,7 +47,7 @@ export default function Colophon({ route, lang, t }) {
         </div>
         <div className="colophon-cell">
           <span className="mono-label muted">{lang === 'zh' ? '规范' : 'Spec'}</span>
-          <span className="mono-label">{lang === 'zh' ? '天文星图 / 技术图版 · v2.1' : 'Ephemeris / Technical Plate · v2.1'}</span>
+          <span className="mono-label">{lang === 'zh' ? '天文星图 / 技术图版 · v3.0' : 'Ephemeris / Technical Plate · v3.0'}</span>
         </div>
         <button
           type="button"

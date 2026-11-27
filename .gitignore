@@ -3,3 +3,6 @@ dist/
 .og-cache/
 *.log
 
+shots/
+shots-*/
+scratch-cloud/

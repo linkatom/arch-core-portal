@@ -1,11 +1,22 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { CORE, DOMAINS, SITE_CONFIG, STATUS, UI } from '../data/cosmos.js';
+import { assetUrl } from '../utils/assetUrl.js';
+import MediaLightbox from './MediaLightbox.jsx';
 import StatusMark from './StatusMark.jsx';
 import RichText from './RichText.jsx';
 
 function isLocalHost() {
   if (typeof window === 'undefined') return false;
   return window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+}
+
+function formatHostPort(rawUrl) {
+  try {
+    const u = new URL(rawUrl);
+    return u.host;
+  } catch {
+    return rawUrl;
+  }
 }
 
 /**
@@ -15,9 +26,9 @@ function isLocalHost() {
 function DomainSubPlate({ domain, activeMoonId, onSelectMoon, t }) {
   const moons = domain.moons || [];
   const W = 480;
-  const H = 232;
+  const H = moons.length > 2 ? 256 : 232;
   const cx = 122;
-  const cy = 116;
+  const cy = H / 2;
   const outerR = 44 + Math.max(0, moons.length - 1) * 26 + 22;
   const dialTicks = Array.from({ length: 36 }, (_, i) => i * 10);
 
@@ -68,7 +79,8 @@ function DomainSubPlate({ domain, activeMoonId, onSelectMoon, t }) {
           const my = cy + Math.sin(spread) * ry;
           const isSelected = moon.id === activeMoonId;
           const labelX = 256;
-          const labelY = cy - 24 - ((moons.length - 1) * 46) / 2 + idx * 46;
+          const stepY = moons.length > 2 ? 54 : 52;
+          const labelY = cy - ((moons.length - 1) * stepY) / 2 + idx * stepY;
 
           return (
             <g
@@ -159,8 +171,11 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
     [itemId, moons],
   );
 
+  const [lightboxIdx, setLightboxIdx] = useState(null);
+
   const localEnv = isLocalHost();
   const selectMoon = (id) => {
+    setLightboxIdx(null);
     navigate(`#/domains/${domain.slug}?item=${id}`);
   };
 
@@ -183,8 +198,10 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
       key: lang === 'zh' ? '象限' : 'QUADRANT',
       value: pairedPillar ? `${pairedPillar.quadrant} · ${pairedPillar.no}` : '—',
     },
-    { key: lang === 'zh' ? '卫星' : 'MOONS', value: String(moons.length).padStart(2, '0') },
+    { key: lang === 'zh' ? '项目' : 'PROJECTS', value: String(moons.length).padStart(2, '0') },
   ];
+
+  const mediaList = activeMoon?.media || [];
 
   return (
     <article
@@ -197,7 +214,9 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
           ← {t(UI.domain.back)}
         </button>
         <div className="rail-coord mono-label">
-          <span style={{ color: domain.accent }}>DOMAIN {domain.no} / 0{DOMAINS.length}</span>
+          <span className="rail-domain-badge" style={{ color: domain.accent }}>
+            DOMAIN {domain.no} / 0{DOMAINS.length}
+          </span>
           <span className="sep">·</span>
           <span>{domain.latin}</span>
         </div>
@@ -207,24 +226,26 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
       <header className="domain-hero stagger-1">
         <div className="domain-hero-main">
           <div className="monograph-kicker">
-            <StatusMark status={domain.status} size={9} color={domain.accent} />
-            <span className="mono-label" style={{ color: domain.accent }}>
-              {t(STATUS[domain.status])}
+            <span className="kicker-status">
+              <StatusMark status={domain.status} size={9} color={domain.accent} />
+              <span className="mono-label" style={{ color: domain.accent }}>
+                {t(STATUS[domain.status])}
+              </span>
             </span>
             <span className="sep">·</span>
-            <span className="mono-label muted">{domain.latin}</span>
+            <span className="mono-label muted kicker-latin">{domain.latin}</span>
           </div>
           <h1 className="display-title">{t(domain.name)}</h1>
           <p className="monograph-lead">{t(domain.line)}</p>
           <p className="body-prose domain-overview"><RichText text={t(domain.overview)} /></p>
         </div>
 
-        {/* Domain Triad Alignment Bars */}
+        {/* Domain Four-Quadrant Alignment Bars */}
         <div className="domain-triad-panel">
           <span className="mono-label muted">{t(UI.domain.alignment)}</span>
           <div className="triad-rows">
             {CORE.pillars.map((pillar, i) => {
-              const weightPct = Math.round((domain.weights?.[i] || 0.33) * 100);
+              const weightPct = Math.round((domain.weights?.[i] || 0.25) * 100);
               return (
                 <div key={pillar.id} className="triad-row">
                   <div className="triad-row-head">
@@ -258,39 +279,39 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
           />
 
           <div className="moon-switcher-col">
-          <div className="moon-switcher-list" role="tablist" aria-label={t(UI.domain.subplateTitle)}>
-            {moons.map((moon) => {
-              const selected = activeMoon?.id === moon.id;
-              return (
-                <button
-                  key={moon.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  className={`moon-tab ${selected ? 'is-selected' : ''}`}
-                  onClick={() => selectMoon(moon.id)}
-                >
-                  <div className="moon-tab-top">
-                    <span className="mono-label" style={selected ? { color: domain.accent } : undefined}>
-                      {moon.code}
-                    </span>
-                    <span className="moon-tab-status">
-                      <StatusMark
-                        status={moon.status}
-                        size={8}
-                        color={selected ? domain.accent : undefined}
-                      />
-                      <span className="mono-label muted">{t(STATUS[moon.status])}</span>
-                    </span>
-                  </div>
-                  <strong className="moon-tab-title">{t(moon.name)}</strong>
-                  <p className="moon-tab-desc">{t(moon.line)}</p>
-                </button>
-              );
-            })}
-          </div>
+            <div className="moon-switcher-list" role="tablist" aria-label={t(UI.domain.subplateTitle)}>
+              {moons.map((moon) => {
+                const selected = activeMoon?.id === moon.id;
+                return (
+                  <button
+                    key={moon.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    className={`moon-tab ${selected ? 'is-selected' : ''}`}
+                    onClick={() => selectMoon(moon.id)}
+                  >
+                    <div className="moon-tab-top">
+                      <span className="mono-label" style={selected ? { color: domain.accent } : undefined}>
+                        {moon.code}
+                      </span>
+                      <span className="moon-tab-status">
+                        <StatusMark
+                          status={moon.status}
+                          size={8}
+                          color={selected ? domain.accent : undefined}
+                        />
+                        <span className="mono-label muted">{t(STATUS[moon.status])}</span>
+                      </span>
+                    </div>
+                    <strong className="moon-tab-title">{t(moon.name)}</strong>
+                    <p className="moon-tab-desc">{t(moon.line)}</p>
+                  </button>
+                );
+              })}
+            </div>
 
-            {/* Orbital elements readout: real parameters of this domain orbit */}
+            {/* Orbital elements readout */}
             <div className="orbital-elements">
               <div className="orbital-elements-head mono-label">
                 <span>{lang === 'zh' ? '轨道要素' : 'Orbital Elements'}</span>
@@ -309,7 +330,7 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
         </div>
       </section>
 
-      {/* Active Project Dossier (In-Page, Zero Tier-3 Navigation) */}
+      {/* Active Project Dossier */}
       {activeMoon && (
         <section className="active-moon-dossier stagger-3" key={activeMoon.id}>
           <header className="monograph-header">
@@ -319,8 +340,10 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
                   {activeMoon.code}
                 </span>
                 <span className="sep">·</span>
-                <StatusMark status={activeMoon.status} size={9} color={domain.accent} />
-                <span className="mono-label">{t(STATUS[activeMoon.status])}</span>
+                <span className="kicker-status">
+                  <StatusMark status={activeMoon.status} size={9} color={domain.accent} />
+                  <span className="mono-label">{t(STATUS[activeMoon.status])}</span>
+                </span>
                 <span className="sep">·</span>
                 <span className="mono-label muted">{activeMoon.version}</span>
               </div>
@@ -328,7 +351,7 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
               <p className="monograph-lead">{t(activeMoon.line)}</p>
             </div>
 
-            {/* Live Entry + GitHub Repository Actions Side by Side */}
+            {/* Live Entry + Related Note / GitHub Actions */}
             <div className="monograph-cta-col">
               <div className="action-pair">
                 {cloudHref ? (
@@ -359,7 +382,7 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
                   </span>
                 )}
 
-                {activeMoon.github ? (
+                {activeMoon.github && (
                   <a
                     href={activeMoon.github}
                     target="_blank"
@@ -369,13 +392,17 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
                     <span>{t(UI.domain.meta.githubOpen)}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
-                ) : (
-                  <span
-                    className="github-pending mono-label"
-                    title={lang === 'zh' ? '可在 cosmos.js 中填入 GitHub 仓库地址' : 'Add repository URL in cosmos.js'}
+                )}
+
+                {activeMoon.noteSlug && (
+                  <button
+                    type="button"
+                    className="outline-action"
+                    onClick={() => navigate(`#/notes/${activeMoon.noteSlug}`)}
                   >
-                    {t(UI.domain.meta.githubPending)}
-                  </span>
+                    <span>{t(UI.domain.readNote)}</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
                 )}
               </div>
 
@@ -384,17 +411,20 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
                   href={activeMoon.entry.local}
                   target="_blank"
                   rel="noreferrer"
+                  title={activeMoon.entry.local}
                   className="quiet-link mono-label"
                 >
-                  {t(UI.domain.meta.localEntry)}: {activeMoon.entry.local} ↗
+                  {t(UI.domain.meta.localEntry)} ({formatHostPort(activeMoon.entry.local)}) ↗
                 </a>
               )}
 
               {!cloudHref && !showLocalUrl && (
                 <p className="cta-note">
-                  {activeMoon.status === 'planned' || activeMoon.status === 'incubating'
-                    ? t(UI.domain.meta.plannedNote)
-                    : t(UI.domain.meta.localOnlyPublicNote)}
+                  {activeMoon.entry?.note
+                    ? t(activeMoon.entry.note)
+                    : activeMoon.status === 'planned' || activeMoon.status === 'incubating'
+                      ? t(UI.domain.meta.plannedNote)
+                      : t(UI.domain.meta.localOnlyPublicNote)}
                 </p>
               )}
 
@@ -404,15 +434,17 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
             </div>
           </header>
 
-          {/* Key Figures Strip */}
-          <div className="figures-strip">
-            {activeMoon.figures.map((fig) => (
-              <div key={fig.label.en} className="figure-cell">
-                <span className="figure-value">{fig.value}</span>
-                <span className="mono-label muted">{t(fig.label)}</span>
-              </div>
-            ))}
-          </div>
+          {/* Key Figures Strip (only when real figures exist) */}
+          {activeMoon.figures && activeMoon.figures.length > 0 && (
+            <div className="figures-strip">
+              {activeMoon.figures.map((fig) => (
+                <div key={fig.label.en} className="figure-cell">
+                  <span className="figure-value">{fig.value}</span>
+                  <span className="mono-label muted">{t(fig.label)}</span>
+                </div>
+              ))}
+            </div>
+          )}
 
           {/* 12-Col Spec Body */}
           <div className="monograph-grid">
@@ -457,6 +489,96 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
             </aside>
 
             <div className="monograph-content">
+              {/* Case Brief (Problem -> Approach -> Outcome) */}
+              {activeMoon.brief && (
+                <section className="content-block">
+                  <h3 className="section-label mono-label">{t(UI.domain.briefTitle)}</h3>
+                  <div className="brief-grid">
+                    <div className="brief-row">
+                      <span className="mono-label brief-key">{t(UI.domain.briefProblem)}</span>
+                      <p className="item-body"><RichText text={t(activeMoon.brief.problem)} /></p>
+                    </div>
+                    <div className="brief-row">
+                      <span className="mono-label brief-key">{t(UI.domain.briefApproach)}</span>
+                      <p className="item-body"><RichText text={t(activeMoon.brief.approach)} /></p>
+                    </div>
+                    <div className="brief-row">
+                      <span className="mono-label brief-key">{t(UI.domain.briefOutcome)}</span>
+                      <p className="item-body"><RichText text={t(activeMoon.brief.outcome)} /></p>
+                    </div>
+                  </div>
+                </section>
+              )}
+
+              {/* Visual Evidence Gallery (Images & Silent Loops) */}
+              {mediaList.length > 0 && (
+                <section className="content-block">
+                  <h3 className="section-label mono-label">{t(UI.domain.mediaTitle)}</h3>
+                  <div className="media-grid">
+                    {mediaList.map((m, mIdx) => (
+                      <figure
+                        key={m.src}
+                        className={`media-frame ${m.wide ? 'is-wide' : ''}`}
+                      >
+                        <button
+                          type="button"
+                          className="media-trigger"
+                          onClick={() => setLightboxIdx(mIdx)}
+                          aria-label={`${t(m.caption)} (${lang === 'zh' ? '点击放大' : 'Enlarge'})`}
+                        >
+                          {m.type === 'video' ? (
+                            <video
+                              src={assetUrl(m.src)}
+                              poster={m.poster ? assetUrl(m.poster) : undefined}
+                              width={m.w}
+                              height={m.h}
+                              autoPlay
+                              loop
+                              muted
+                              playsInline
+                              preload="metadata"
+                            />
+                          ) : (
+                            <img
+                              src={assetUrl(m.src)}
+                              alt={t(m.caption)}
+                              width={m.w}
+                              height={m.h}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                          <span className="media-zoom-tag mono-label">
+                            {m.type === 'video' ? 'LOOP ↗' : 'ZOOM ↗'}
+                          </span>
+                        </button>
+                        <figcaption className="mono-label muted">{t(m.caption)}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Milestone Roadmap (for planned / blueprint projects) */}
+              {activeMoon.roadmap && activeMoon.roadmap.length > 0 && (
+                <section className="content-block">
+                  <h3 className="section-label mono-label">{t(UI.domain.roadmapTitle)}</h3>
+                  <div className="rule-list">
+                    {activeMoon.roadmap.map((step) => (
+                      <div key={step.phase} className="rule-list-item">
+                        <span className="mono-label" style={step.status === 'active' ? { color: domain.accent } : undefined}>
+                          {step.phase}
+                        </span>
+                        <div>
+                          <h4 className="item-heading">{t(step.title)}</h4>
+                          <p className="item-body"><RichText text={t(step.note)} /></p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               <section className="content-block">
                 <h3 className="section-label mono-label">{t(UI.domain.overview)}</h3>
                 <p className="body-prose"><RichText text={t(activeMoon.overview)} /></p>
@@ -475,41 +597,6 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
                     </div>
                   ))}
                 </div>
-              </section>
-
-              <section className="content-block">
-                <h3 className="section-label mono-label">{t(UI.domain.mediaTitle)}</h3>
-                {activeMoon.media && activeMoon.media.length > 0 ? (
-                  <div className="media-grid">
-                    {activeMoon.media.map((m) => (
-                      <figure key={m.src} className="media-frame">
-                        <img src={m.src} alt={t(m.caption)} />
-                        <figcaption className="mono-label muted">{t(m.caption)}</figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="media-reserved sheet-marks">
-                    <svg
-                      className="media-reserved-art"
-                      viewBox="0 0 320 180"
-                      preserveAspectRatio="none"
-                      aria-hidden="true"
-                    >
-                      <line x1="0" y1="0" x2="320" y2="180" vectorEffect="non-scaling-stroke" />
-                      <line x1="320" y1="0" x2="0" y2="180" vectorEffect="non-scaling-stroke" />
-                      <line x1="160" y1="0" x2="160" y2="180" className="is-axis" vectorEffect="non-scaling-stroke" />
-                      <line x1="0" y1="90" x2="320" y2="90" className="is-axis" vectorEffect="non-scaling-stroke" />
-                    </svg>
-                    <span className="media-reserved-reticle" aria-hidden="true" />
-                    <div className="media-reserved-copy">
-                      <span className="mono-label" style={{ color: domain.accent }}>
-                        MEDIA SLOT · {activeMoon.code} · 16:9
-                      </span>
-                      <p className="muted-copy">{t(UI.domain.mediaEmpty)}</p>
-                    </div>
-                  </div>
-                )}
               </section>
             </div>
           </div>
@@ -536,6 +623,15 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
           <span className="adjacent-name">{t(next.name)}</span>
         </button>
       </nav>
+
+      <MediaLightbox
+        items={mediaList}
+        index={lightboxIdx}
+        onChangeIndex={setLightboxIdx}
+        onClose={() => setLightboxIdx(null)}
+        lang={lang}
+        t={t}
+      />
     </article>
   );
 }

@@ -277,12 +277,15 @@ export default function EphemerisPlate({
       const deg = (((Math.atan2(dy, dx) * 180) / Math.PI) % 360 + 360) % 360;
       const au = (Math.hypot(dx, dy) / (260 * fit)).toFixed(2);
 
-      // Radial leader line outward from focus
+      // Radial leader line outward from focus, deflecting vertically away from 0°/180° axis cardinals
       const dist = Math.hypot(x - cx, y - cy) || 1;
       const ux = (x - cx) / dist;
       const uy = (y - cy) / dist;
       const elbowX = x + ux * 24;
-      const elbowY = y + uy * 20;
+      let elbowY = y + uy * 20;
+      if (Math.abs(elbowY - cy) < 28) {
+        elbowY = cy + (uy >= 0 ? 30 : -30);
+      }
       const dirRight = ux >= -0.05;
       const shelfX = elbowX + (dirRight ? 26 : -26);
 
@@ -452,8 +455,8 @@ export default function EphemerisPlate({
             return (
               <text
                 key={deg}
-                x={cx + Math.cos(rad) * (dialR + 18)}
-                y={cy + Math.sin(rad) * (dialR + 18) * tiltY}
+                x={cx + Math.cos(rad) * (dialR + 20)}
+                y={cy + Math.sin(rad) * (dialR + 20) * tiltY}
                 textAnchor="middle"
                 dominantBaseline="central"
                 className="dial-cardinal"
@@ -681,9 +684,9 @@ export default function EphemerisPlate({
             <line x1={W - 16 - 88} y1={H - 16 - 24} x2={W - 16 - 88} y2={H - 16} className="inset-divider" />
 
             <text x={W - 16 - 168} y={H - 16 - 56} className="tb-key">SHEET</text>
-            <text x={W - 16 - 96} y={H - 16 - 56} textAnchor="end" className="tb-val">01/03</text>
+            <text x={W - 16 - 96} y={H - 16 - 56} textAnchor="end" className="tb-val">01/04</text>
             <text x={W - 16 - 80} y={H - 16 - 56} className="tb-key">REV</text>
-            <text x={W - 16 - 8} y={H - 16 - 56} textAnchor="end" className="tb-val">2.1</text>
+            <text x={W - 16 - 8} y={H - 16 - 56} textAnchor="end" className="tb-val">3.0</text>
 
             <text x={W - 16 - 168} y={H - 16 - 32} className="tb-key">EPOCH</text>
             <text
