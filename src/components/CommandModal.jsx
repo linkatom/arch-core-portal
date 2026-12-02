@@ -25,7 +25,7 @@ export default function CommandModal({
         accent: d.accent,
         label: `${t(m.name)} — ${t(d.name)}`,
         meta: t(STATUS[m.status]),
-        run: () => navigate(`#/domains/${d.slug}?item=${m.id}`),
+        run: () => navigate(`#/work/${m.id}`),
       })),
     );
 

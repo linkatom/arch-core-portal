@@ -10,6 +10,7 @@ import DomainPage from './components/DomainPage.jsx';
 import ArchitecturePage from './components/ArchitecturePage.jsx';
 import ResumePage from './components/ResumePage.jsx';
 import NotesPage from './components/NotesPage.jsx';
+import WorkPage, { resolveWorkContext } from './components/WorkPage.jsx';
 import CommandModal from './components/CommandModal.jsx';
 import ContactModal from './components/ContactModal.jsx';
 import Colophon from './components/Colophon.jsx';
@@ -24,6 +25,13 @@ export default function App() {
   // Sync dynamic document title per route & language
   useEffect(() => {
     const ownerLabel = OWNER.name ? t(OWNER.name) : CORE.codename;
+    if (route.view === 'work') {
+      const { domain, work } = resolveWorkContext(route.slug);
+      if (work && domain) {
+        document.title = `${t(work.name)} — ${t(domain.name)} · ${ownerLabel}`;
+        return;
+      }
+    }
     if (route.view === 'domain') {
       const domain = DOMAINS.find((d) => d.slug === route.slug);
       const moon = domain?.moons?.find((m) => m.id === route.itemId);
@@ -109,6 +117,15 @@ export default function App() {
           <DomainPage
             slug={route.slug}
             itemId={route.itemId}
+            lang={lang}
+            t={t}
+            navigate={navigate}
+          />
+        )}
+        {route.view === 'work' && (
+          <WorkPage
+            workId={route.slug}
+            section={route.section}
             lang={lang}
             t={t}
             navigate={navigate}

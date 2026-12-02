@@ -315,7 +315,7 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
             <div className="orbital-elements">
               <div className="orbital-elements-head mono-label">
                 <span>{lang === 'zh' ? '轨道要素' : 'Orbital Elements'}</span>
-                <span className="muted">EPOCH 2026.11</span>
+                <span className="muted">EPOCH 2026.12</span>
               </div>
               <dl className="orbital-grid">
                 {orbitalElements.map((el) => (
@@ -381,6 +381,27 @@ export default function DomainPage({ slug, itemId, lang, t, navigate }) {
                     {t(activeMoon.entry.label)}
                   </span>
                 )}
+
+                {activeMoon.entry?.relay && (
+                  <a
+                    href={localEnv ? `${SITE_CONFIG.cloudOrigin}${activeMoon.entry.relay}` : activeMoon.entry.relay}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="outline-action"
+                  >
+                    <span>{lang === 'zh' ? '协作看板' : 'Relay Board'}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+
+                <button
+                  type="button"
+                  className="outline-action"
+                  onClick={() => navigate(`#/work/${activeMoon.id}`)}
+                >
+                  <span>{t(UI.domain.openDossier)}</span>
+                  <span aria-hidden="true">→</span>
+                </button>
 
                 {activeMoon.github && (
                   <a

@@ -57,7 +57,7 @@ export default function NotesPage({ slug, lang, t, navigate }) {
               <button
                 type="button"
                 className="outline-action note-project-link"
-                onClick={() => navigate(`#/domains/${domain.slug}?item=${moon.id}`)}
+                onClick={() => navigate(`#/work/${moon.id}`)}
               >
                 <span>
                   {moon.code} · {t(moon.name)}

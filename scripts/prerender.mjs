@@ -64,6 +64,15 @@ function buildRoutes() {
       ogImage: `domain-${d.slug}`,
       noscript: `${d.name.zh}：${d.overview.zh}`,
     });
+    for (const m of d.moons || []) {
+      routes.push({
+        relPath: `work/${m.id}`,
+        title: `${m.name.zh} — ${d.name.zh} · ${owner}`,
+        description: `${m.line.zh} — ${m.overview.zh}`,
+        ogImage: `work-${m.id}`,
+        noscript: `${m.name.zh}：${m.brief?.approach?.zh || m.overview.zh}`,
+      });
+    }
   }
 
   for (const n of NOTES_META) {

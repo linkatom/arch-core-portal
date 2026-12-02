@@ -107,7 +107,7 @@ function buildPlateHtml({ sheet, kicker, title, sub, accent = '#FF5A1F', metaRig
       </svg>
     </div>
     <div class="bottom mono">
-      <span>${esc(CORE.codename)} // TECHNICAL PLATE v3.0</span>
+      <span>${esc(CORE.codename)} // TECHNICAL PLATE v3.1</span>
       <span>${esc(OWNER.role.zh)}</span>
     </div>
   </div>
@@ -165,6 +165,17 @@ function getEntries() {
       accent: d.accent,
       metaRight: `${String(d.moons?.length || 0).padStart(2, '0')} PROJECTS`,
     });
+    for (const m of d.moons || []) {
+      entries.push({
+        name: `work-${m.id}`,
+        sheet: m.code,
+        kicker: `DOSSIER ${m.code} // ${m.latin}`,
+        title: m.name.zh,
+        sub: m.line.zh,
+        accent: d.accent,
+        metaRight: m.version,
+      });
+    }
   }
 
   for (const [i, n] of NOTES_META.entries()) {

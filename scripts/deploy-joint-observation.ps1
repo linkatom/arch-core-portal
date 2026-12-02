@@ -2,13 +2,20 @@
 param(
   [string]$EnvironmentId = "earth-observation-demo-dc30d4676",
   [string]$TargetPrefix = "joint-observation",
-  [string]$SourceRoot = "C:\work\report\visualize\development\gev-demo-workflow",
+  [string]$SourceRoot = "",
   [string]$TcbExe = "",
   [switch]$SkipBuild
 )
 
 $ErrorActionPreference = "Stop"
 $portalRoot = Split-Path -Parent $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($SourceRoot)) {
+  $SourceRoot = if ($env:GEV_SOURCE_ROOT) {
+    $env:GEV_SOURCE_ROOT
+  } else {
+    [IO.Path]::GetFullPath((Join-Path $portalRoot "..\..\report\visualize\development\gev-demo-workflow"))
+  }
+}
 $normalizedPrefix = $TargetPrefix.Trim().Trim("/")
 if ([string]::IsNullOrWhiteSpace($normalizedPrefix)) {
   throw "TargetPrefix cannot be empty: deploying to root / would risk overwriting the portal."

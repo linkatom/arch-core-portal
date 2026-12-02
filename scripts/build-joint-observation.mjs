@@ -4,7 +4,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const portalRoot = path.resolve(__dirname, '..');
-const defaultSourceRoot = 'C:\\work\\report\\visualize\\development\\gev-demo-workflow';
+const defaultSourceRoot =
+  process.env.GEV_SOURCE_ROOT || path.resolve(portalRoot, '../../report/visualize/development/gev-demo-workflow');
 
 function parseArgs(argv) {
   const opts = {

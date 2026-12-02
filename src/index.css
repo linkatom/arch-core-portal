@@ -61,7 +61,6 @@ body,
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
 button,
@@ -196,6 +195,7 @@ ul {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
   background-color: var(--ink-0);
   /* Drafting-sheet registration grid: faint crosses every 120px */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 55.5v9M55.5 60h9' stroke='%23ECEAE4' stroke-opacity='.075' stroke-width='1' fill='none'/%3E%3C/svg%3E");
@@ -3287,5 +3287,699 @@ html[lang="en"] .row-status {
   .page-enter .stagger-3 {
     opacity: 1 !important;
     animation: none !important;
+  }
+
+  .fig-plate {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   v3.1 · Work Dossier, Editorial FigPlate Surfaces & Spectrum Schematic
+   ========================================================================== */
+
+.fig-plate {
+  margin: 0;
+  border: 1px solid var(--rule);
+  background-color: var(--ink-1);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms var(--ease-plate), transform 380ms var(--ease-plate);
+}
+
+.fig-plate.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fig-plate.surface-instrument {
+  border-color: color-mix(in srgb, var(--domain-accent, var(--signal)) 26%, var(--rule));
+}
+
+.fig-plate.surface-blueprint .fig-stage {
+  background-image:
+    linear-gradient(rgba(98, 155, 242, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(98, 155, 242, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.fig-plate.surface-oscilloscope .fig-stage {
+  background-image:
+    linear-gradient(rgba(71, 196, 161, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71, 196, 161, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.fig-plate.surface-paper {
+  background-color: #131210;
+}
+
+.fig-plate-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+
+.fig-code {
+  color: var(--domain-accent, var(--signal));
+}
+
+.fig-head-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fig-margin {
+  color: var(--paper-3);
+}
+
+.fig-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--paper-2);
+}
+
+.fig-stage {
+  padding: 10px;
+  background-color: var(--ink-0);
+}
+
+.fig-zoom-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.fig-zoom-btn img,
+.fig-zoom-btn video {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 240ms var(--ease-plate);
+}
+
+.fig-zoom-btn:hover img,
+.fig-zoom-btn:hover video {
+  transform: scale(1.012);
+}
+
+.fig-zoom-btn:hover .media-zoom-tag,
+.fig-zoom-btn:focus-visible .media-zoom-tag {
+  opacity: 1;
+  color: var(--paper);
+}
+
+.fig-plate-foot {
+  padding: 11px 14px 12px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fig-caption {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--paper);
+}
+
+.fig-callout {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--paper-2);
+}
+
+.fig-callout-arrow,
+.fig-callout-prefix {
+  color: var(--domain-accent, var(--signal));
+  flex-shrink: 0;
+}
+
+/* Spectrum Workbench Blueprint Schematic */
+.spectrum-schematic {
+  width: 100%;
+  height: auto;
+  display: block;
+  padding: 12px 16px 4px;
+}
+
+.sch-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--paper-2);
+  letter-spacing: 0.06em;
+  paint-order: stroke fill;
+  stroke: rgba(10, 10, 11, 0.92);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.sch-accent {
+  fill: #47c4a1;
+}
+
+.sch-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--paper);
+  letter-spacing: 0.06em;
+  paint-order: stroke fill;
+  stroke: rgba(10, 10, 11, 0.92);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.sch-frame {
+  fill: rgba(10, 10, 11, 0.8);
+  stroke: var(--rule-strong);
+  stroke-width: 1;
+}
+
+.sch-grid {
+  fill: none;
+  stroke: rgba(236, 234, 228, 0.14);
+  stroke-width: 1;
+}
+
+.sch-cursor {
+  stroke: #47c4a1;
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.sch-cursor-h {
+  stroke: rgba(71, 196, 161, 0.55);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.sch-link {
+  stroke: rgba(71, 196, 161, 0.65);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.sch-box {
+  fill: rgba(71, 196, 161, 0.05);
+  stroke: rgba(71, 196, 161, 0.25);
+  stroke-width: 1;
+}
+
+/* Work Dossier Page */
+.work-dossier {
+  gap: 56px;
+}
+
+.work-hero {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--rule);
+  background-color: var(--ink-1);
+}
+
+.work-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  min-height: 300px;
+  max-height: 520px;
+  overflow: hidden;
+  background-color: var(--ink-0);
+}
+
+.work-cover-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.work-cover-trigger img,
+.work-cover-trigger video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0.86;
+  transition: transform 360ms var(--ease-plate), opacity 240ms ease;
+}
+
+.work-cover-trigger:hover img,
+.work-cover-trigger:hover video {
+  transform: scale(1.015);
+  opacity: 0.94;
+}
+
+.work-cover-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 11, 0.94) 8%,
+    rgba(10, 10, 11, 0.52) 52%,
+    rgba(10, 10, 11, 0.22) 100%
+  );
+}
+
+.work-cover-fig {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  padding: 3px 8px;
+  background-color: rgba(10, 10, 11, 0.84);
+  border: 1px solid var(--rule-strong);
+  color: var(--domain-accent, var(--signal));
+  pointer-events: none;
+}
+
+.work-hero-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 28px 32px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.work-hero-overlay .display-title {
+  font-size: clamp(30px, 3.6vw, 52px);
+}
+
+.work-hero-overlay .monograph-lead {
+  margin-top: 6px;
+  color: var(--paper);
+  max-width: 56ch;
+}
+
+.work-hero-schematic {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ink-0);
+}
+
+.work-hero-schematic-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+
+.work-hero-overlay.is-static {
+  position: static;
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--rule);
+  background-color: var(--ink-1);
+  pointer-events: auto;
+}
+
+.work-meta-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 24px;
+  border-top: 1px solid var(--rule);
+  background-color: var(--ink-1);
+}
+
+.work-meta-items {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, auto));
+  gap: 14px 32px;
+}
+
+.work-meta-items dt {
+  margin-bottom: 3px;
+}
+
+.work-meta-items dd {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--paper);
+}
+
+.work-meta-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dossier-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dossier-heading {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--paper);
+}
+
+.dossier-sec-no {
+  color: var(--domain-accent, var(--signal));
+}
+
+.dossier-two-col {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.dossier-prose-col {
+  grid-column: 1 / span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dossier-lead {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--paper);
+  max-width: 58ch;
+}
+
+.dossier-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--paper-2);
+  max-width: 64ch;
+}
+
+.dossier-margin {
+  grid-column: 9 / span 4;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+}
+
+.margin-note {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.margin-note p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--paper-2);
+}
+
+.dossier-pullquote {
+  margin: 0;
+  padding: 14px 20px;
+  border-left: 2px solid var(--domain-accent, var(--signal));
+  background-color: var(--ink-1);
+}
+
+.dossier-pullquote p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--paper);
+}
+
+.dossier-spread {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.spread-text {
+  grid-column: 1 / span 5;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.spread-media {
+  grid-column: 6 / span 7;
+}
+
+.dossier-spread.is-flipped .spread-text {
+  grid-column: 8 / span 5;
+  order: 2;
+}
+
+.dossier-spread.is-flipped .spread-media {
+  grid-column: 1 / span 7;
+  order: 1;
+}
+
+.spread-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--paper);
+  text-wrap: balance;
+}
+
+.spread-why {
+  margin: 4px 0 0;
+  padding-left: 12px;
+  border-left: 1px solid var(--rule-strong);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--paper-2);
+}
+
+.dossier-decision-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.dossier-arch-lead {
+  max-width: 72ch;
+}
+
+.dossier-outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gutter);
+  align-items: start;
+}
+
+.outcome-col {
+  grid-column: 1 / span 6;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.timeline-col {
+  grid-column: 7 / span 6;
+  display: flex;
+  flex-direction: column;
+}
+
+.ownership-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+
+.ownership-list li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--paper-2);
+}
+
+.dossier-plates-stack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dossier-plates-stack .layout-full {
+  grid-column: 1 / -1;
+}
+
+.drawing-title-block {
+  border: 1px solid var(--rule);
+  background-color: var(--ink-1);
+}
+
+.dtb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--rule);
+  flex-wrap: wrap;
+}
+
+.dtb-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+}
+
+.dtb-weights {
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 24px;
+  border-right: 1px solid var(--rule);
+}
+
+.dtb-weight-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dtb-weight-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dtb-elements {
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+.dtb-elements dd {
+  margin: 2px 0 0;
+  color: var(--paper);
+}
+
+@media (max-width: 1040px) {
+  .work-meta-bar,
+  .dossier-two-col,
+  .dossier-spread,
+  .dossier-outcome-grid,
+  .dtb-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-meta-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dossier-prose-col,
+  .dossier-margin,
+  .spread-text,
+  .spread-media,
+  .dossier-spread.is-flipped .spread-text,
+  .dossier-spread.is-flipped .spread-media,
+  .outcome-col,
+  .timeline-col {
+    grid-column: 1 / -1;
+    order: 0;
+  }
+
+  .dtb-weights {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 720px) {
+  .work-hero-schematic-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .work-hero-schematic-scroll .spectrum-schematic {
+    min-width: 600px;
+  }
+
+  .work-cover {
+    aspect-ratio: 16 / 10;
+    min-height: 276px;
+  }
+
+  .work-cover-vignette {
+    background: linear-gradient(
+      to top,
+      rgba(10, 10, 11, 0.97) 20%,
+      rgba(10, 10, 11, 0.78) 62%,
+      rgba(10, 10, 11, 0.36) 100%
+    );
+  }
+
+  .work-hero-overlay {
+    padding: 18px 16px;
+  }
+
+  .work-meta-bar {
+    padding: 14px 16px;
+  }
+
+  .work-meta-items,
+  .dossier-plates-stack,
+  .dtb-weights {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fig-plate {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

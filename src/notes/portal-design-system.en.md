@@ -34,3 +34,11 @@ v2 established a strong visual identity, yet as a personal site it was still thi
 - Filling project dossiers with real screenshots, storyboards, silent loops, and Problem → Approach → Outcome case briefs;
 - Grounding Domain 04 in shipped character, scene/motion and design-system craft;
 - Making primary navigation self-explanatory (`Works · Method · Resume · Notes`) and prerendering per-route HTML with custom Open Graph plates.
+
+## v3.1 Upgrade: Dedicated Dossiers & Material Surfaces
+
+Building on v3, v3.1 introduces standalone `#/work/:id` project dossiers and domain-tuned `FigPlate` surfaces with look-here callouts:
+
+- **Four material surfaces**: `instrument` (simulation telemetry frame), `blueprint` (24 px systems drafting grid), `oscilloscope` (phosphor-tinted grid) and `paper` (warm archival stock);
+- **Editorial spread rhythm**: pairs key trade-offs (`pullQuote` + alternating figure spreads), system structure diagrams, ownership lists and evolution timelines;
+- **Embedded schematic**: `03.1 Intelligent Spectrum Workbench` ships a vector `SpectrumSchematic` blueprint clarifying the T–F–S bus ahead of implementation.

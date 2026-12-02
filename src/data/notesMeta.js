@@ -11,12 +11,12 @@ export const NOTES_META = [
       en: ['Design System', 'Technical Plate', 'Typography'],
     },
     title: {
-      zh: '把个人网页做成技术图纸：ARCH·CORE 设计系统演进（v1 → v3）',
-      en: 'Treating a Personal Site as a Drawing Set: ARCH·CORE v1 → v3',
+      zh: '把个人网页做成技术图纸：ARCH·CORE 设计系统演进（v1 → v3.1）',
+      en: 'Treating a Personal Site as a Drawing Set: ARCH·CORE v1 → v3.1',
     },
     summary: {
-      zh: '为什么推翻第一版的玻璃卡片与霓虹渐变，改用天文星历、单一强调色与 12 栏发丝线网格，以及 v3 如何从空图纸补齐实证内容。',
-      en: 'Why v1 glass cards were scrapped for ephemeris plates, a single accent colour and 1px hairlines—and how v3 turns the blueprint into a verified portfolio.',
+      zh: '为什么推翻第一版的玻璃卡片与霓虹渐变，改用天文星历、单一强调色与 12 栏发丝线网格，以及 v3 → v3.1 如何补齐项目全卷与四介质图版。',
+      en: 'Why v1 glass cards were scrapped for ephemeris plates, a single accent colour and 1px hairlines—and how v3 → v3.1 adds deep project dossiers and material plates.',
     },
   },
   {

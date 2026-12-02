@@ -1,10 +1,11 @@
 import React from 'react';
 import { CORE, DOMAINS, UI } from '../data/cosmos.js';
 import { NOTES } from '../data/notes.js';
+import { resolveWorkContext } from './WorkPage.jsx';
 
 /**
  * Every page is treated as one sheet of a drawing set:
- * 01 Works · 02 Method · 03 Resume · 04 Notes, with detail sheets 01.0n / 04.0n.
+ * 01 Works · 02 Method · 03 Resume · 04 Notes, with detail sheets 01.0n / 01.xx / 04.0n.
  */
 export function sheetFor(route) {
   if (route.view === 'architecture') return { code: '02/04', name: UI.nav.architecture };
@@ -20,6 +21,12 @@ export function sheetFor(route) {
       }
     }
     return { code: '04/04', name: UI.nav.notes };
+  }
+  if (route.view === 'work') {
+    const { work } = resolveWorkContext(route.slug);
+    if (work) {
+      return { code: work.code, name: work.name };
+    }
   }
   if (route.view === 'domain') {
     const domain = DOMAINS.find((d) => d.slug === route.slug) || DOMAINS[0];
@@ -47,7 +54,7 @@ export default function Colophon({ route, lang, t }) {
         </div>
         <div className="colophon-cell">
           <span className="mono-label muted">{lang === 'zh' ? '规范' : 'Spec'}</span>
-          <span className="mono-label">{lang === 'zh' ? '天文星图 / 技术图版 · v3.0' : 'Ephemeris / Technical Plate · v3.0'}</span>
+          <span className="mono-label">{lang === 'zh' ? '天文星图 / 技术图版 · v3.1' : 'Ephemeris / Technical Plate · v3.1'}</span>
         </div>
         <button
           type="button"

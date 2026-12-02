@@ -101,7 +101,7 @@ export default function ResumePage({ lang, t, navigate, onOpenContact }) {
                       key={m.id}
                       type="button"
                       className="resume-moon-link"
-                      onClick={() => navigate(`#/domains/${domain.slug}?item=${m.id}`)}
+                      onClick={() => navigate(`#/work/${m.id}`)}
                     >
                       <span className="mono-label muted">{m.code}</span>
                       <span>{t(m.name)}</span>

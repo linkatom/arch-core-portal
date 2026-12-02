@@ -21,16 +21,22 @@ const ROUTES = [
   ['domain-instruments', '#/domains/instruments'],
   ['domain-media', '#/domains/media'],
   ['domain-media-design', '#/domains/media?item=portal-design'],
+  ['work-constellation', '#/work/constellation'],
+  ['work-hypervolume', '#/work/hypervolume'],
+  ['work-muse-office', '#/work/muse-office'],
+  ['work-spectrum', '#/work/spectrum'],
+  ['work-portal-design', '#/work/portal-design'],
   ['architecture', '#/architecture'],
   ['resume', '#/resume'],
   ['notes', '#/notes'],
   ['note-design', '#/notes/portal-design-system'],
   ['prerender-sim', 'domains/simulation/'],
+  ['prerender-work', 'work/muse-office/'],
 ];
 
 const VIEWPORTS = [
   ['desktop', { width: 1440, height: 900 }],
-  ['mobile', { width: 390, height: 844, isMobile: true, deviceScaleFactor: 2 }],
+  ['mobile', { width: 390, height: 844, isMobile: true, deviceScaleFactor: 1 }],
 ];
 
 async function launch() {
@@ -62,13 +68,13 @@ async function shots(baseUrl = 'http://127.0.0.1:5180/', outDir = 'shots', route
         const imgs = Array.from(document.querySelectorAll('img'));
         for (const img of imgs) {
           img.loading = 'eager';
-          img.scrollIntoView();
         }
         await Promise.all(imgs.map((img) => img.decode().catch(() => {})));
         return imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src);
       });
-      if (brokenImgs.length) errors.push(`[${vpName}] ${name}: broken images ${brokenImgs.join(', ')}`);
       await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(80);
+      if (brokenImgs.length) errors.push(`[${vpName}] ${name}: broken images ${brokenImgs.join(', ')}`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (overflow > 1) errors.push(`[${vpName}] ${name}: horizontal overflow ${overflow}px`);
       await page.screenshot({ path: path.join(out, `${vpName}-${name}.png`), fullPage: true });
@@ -107,7 +113,14 @@ async function verifyDist(outDir = 'shots-final', only = null) {
       if (lang !== 'en') throw new Error(`Expected lang=en after toggle, got ${lang}`);
       // Reset back to zh for clean localStorage if shared
       await page.click('.lang-switch');
-      console.log('interactive checks ok (lightbox, Ctrl+K, lang switch)');
+      // Verify DomainPage -> WorkPage transition and Relay Board link
+      await page.goto(new URL('#/domains/systems', baseUrl).href, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(300);
+      await page.click('button:has-text("查看项目全卷")');
+      await page.waitForSelector('.work-dossier');
+      await page.waitForSelector('a:has-text("协作看板")');
+      await page.waitForSelector('a:has-text("GitHub 仓库")');
+      console.log('interactive checks ok (lightbox, Ctrl+K, lang switch, Domain -> Work dossier)');
       await browser.close();
     }
   } finally {
